@@ -1,0 +1,141 @@
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(250, 248, 243, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--crema-oscuro);
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--verde);
+}
+
+.logo-icono {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--verde);
+  color: var(--dorado-claro);
+  font-size: 18px;
+}
+
+.logo-nombre {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.logo-lema {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--verde-medio);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+nav a:not(.boton)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: var(--dorado);
+  transition: width 0.25s;
+}
+
+nav a:not(.boton):hover::after,
+nav a.activo:not(.boton)::after {
+  width: 100%;
+}
+
+nav a.activo {
+  color: var(--verde);
+}
+
+.boton-nav {
+  padding: 10px 22px;
+  color: var(--crema);
+}
+
+/* Botón de hamburguesa: solo se ve en celular */
+.boton-menu {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.boton-menu span {
+  width: 24px;
+  height: 2px;
+  background-color: var(--verde);
+}
+
+@media (max-width: 800px) {
+  .boton-menu {
+    display: flex;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    background-color: var(--crema);
+    box-shadow: var(--sombra);
+  }
+
+  nav.abierto {
+    display: flex;
+  }
+}
+
+/* El botón "Registrarse" siempre con letras claras */
+nav a.boton-nav,
+nav a.boton-nav.activo {
+  color: var(--crema);
+}
+
+
+button.boton-nav {
+  font-family: inherit;
+  font-size: 15px;
+}

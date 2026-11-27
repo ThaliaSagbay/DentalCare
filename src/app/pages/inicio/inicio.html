@@ -1,0 +1,133 @@
+@if (authService.usuarioActual()) {
+
+  <!-- ===================== VISTA DEL CLIENTE ===================== -->
+  <section class="portada portada-cliente">
+    <div class="contenedor">
+      <span class="etiqueta">Tu espacio en DentalCare</span>
+      <h1>Hola{{ authService.perfil()?.nombre ? ', ' + authService.perfil()?.nombre : '' }}</h1>
+      <p class="texto-portada">Agenda tu próxima cita: elige a tu especialista y reserva en pocos pasos.</p>
+      <a class="boton" routerLink="/reservar">Agendar ahora</a>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="etiqueta">Nuestro equipo</span>
+      <h2 class="titulo-seccion">Elige a tu especialista</h2>
+
+      @if (odontologos().length === 0) {
+        <p class="aviso">Cargando especialistas...</p>
+      } @else {
+        <div class="equipo">
+          @for (odontologo of odontologos(); track odontologo.id) {
+            <article class="persona">
+              <span class="avatar" aria-hidden="true">{{ iniciales(odontologo.nombre) }}</span>
+              <h3>{{ odontologo.nombre }}</h3>
+              <p>{{ odontologo.especialidad }}</p>
+              <a class="boton boton-secundario" routerLink="/reservar">Agendar ahora</a>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+} @else {
+
+  <!-- ===================== VISTA DEL VISITANTE ===================== -->
+  <section class="portada">
+    <div class="contenedor portada-grid">
+
+      <div>
+        <span class="etiqueta">Clínica odontológica</span>
+        <h1>Tu sonrisa, en las <em>mejores manos</em></h1>
+        <p class="texto-portada">
+          Atención profesional, cálida y sin esperas. Reserva tu cita en línea
+          en menos de un minuto y olvídate de las llamadas.
+        </p>
+
+        <div class="acciones">
+          <a class="boton" routerLink="/reservar">Reserva tu cita</a>
+          <a class="boton boton-secundario" routerLink="/tratamientos">Ver tratamientos</a>
+        </div>
+      </div>
+
+      <div class="portada-imagen" aria-hidden="true">
+        <div class="circulo">
+          <svg viewBox="0 0 120 130" class="diente">
+            <path d="M60 18c-10-9-28-12-38-2-12 12-8 34-2 50 4 11 6 24 8 36 2 12 12 14 15 3 3-10 5-24 17-24s14 14 17 24c3 11 13 9 15-3 2-12 4-25 8-36 6-16 10-38-2-50-10-10-28-7-38 2z"
+                  fill="#FFFFFF" stroke="#263F38" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M38 36c4-6 12-8 18-4" fill="none" stroke="#B69A7C" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="etiqueta">Lo que hacemos</span>
+      <h2 class="titulo-seccion">Nuestros tratamientos</h2>
+
+      <div class="tarjetas">
+        @for (tratamiento of tratamientos(); track tratamiento.id) {
+          <article class="tarjeta">
+            <h3>{{ tratamiento.nombre }}</h3>
+            <p>{{ tratamiento.descripcion }}</p>
+            <span class="duracion">{{ tratamiento.duracion }} min</span>
+          </article>
+        }
+      </div>
+
+      <div class="centrado">
+        <a class="boton boton-secundario" routerLink="/tratamientos">Ver todos los tratamientos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-oscura">
+    <div class="contenedor">
+      <span class="etiqueta">Así de fácil</span>
+      <h2 class="titulo-seccion">Reserva en tres pasos</h2>
+
+      <ol class="pasos">
+        @for (paso of pasos; track paso.numero) {
+          <li>
+            <span class="paso-numero">{{ paso.numero }}</span>
+            <h3>{{ paso.titulo }}</h3>
+            <p>{{ paso.texto }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="etiqueta">Nuestro equipo</span>
+      <h2 class="titulo-seccion">Especialistas que te escuchan</h2>
+
+      <div class="equipo">
+        @for (odontologo of odontologos(); track odontologo.id) {
+          <article class="persona">
+            <span class="avatar" aria-hidden="true">{{ iniciales(odontologo.nombre) }}</span>
+            <h3>{{ odontologo.nombre }}</h3>
+            <p>{{ odontologo.especialidad }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor llamado">
+      <div>
+        <h2>¿Listo para sonreír con confianza?</h2>
+        <p>Atendemos de lunes a viernes, de 09:00 a 19:00.</p>
+      </div>
+      <a class="boton boton-claro" routerLink="/reservar">Agenda tu cita</a>
+    </div>
+  </section>
+
+}

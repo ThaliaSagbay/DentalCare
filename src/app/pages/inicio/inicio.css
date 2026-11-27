@@ -1,0 +1,183 @@
+/* ===== Portada ===== */
+.portada {
+  padding: 70px 0 90px;
+  background: radial-gradient(circle at 85% 30%, var(--dorado-claro), transparent 45%);
+}
+
+.portada-cliente {
+  padding: 70px 0 60px;
+}
+
+.portada-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 50px;
+}
+
+h1 {
+  font-size: clamp(38px, 5.5vw, 60px);
+  margin-bottom: 20px;
+}
+
+h1 em {
+  color: var(--dorado);
+}
+
+.texto-portada {
+  font-size: 18px;
+  color: var(--texto-suave);
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.portada-imagen {
+  display: grid;
+  place-items: center;
+}
+
+.circulo {
+  display: grid;
+  place-items: center;
+  width: min(360px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--verde);
+  box-shadow: 0 0 0 18px var(--crema-oscuro);
+}
+
+.diente {
+  width: 45%;
+}
+
+/* ===== Secciones ===== */
+.seccion {
+  padding: 80px 0;
+}
+
+.seccion-oscura {
+  background-color: var(--crema-oscuro);
+}
+
+.centrado {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.aviso {
+  color: var(--texto-suave);
+  margin-top: 24px;
+}
+
+/* ===== Tarjetas de tratamientos ===== */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.tarjeta {
+  padding: 30px;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta h3 { font-size: 21px; margin-bottom: 8px; }
+.tarjeta p { color: var(--texto-suave); margin-bottom: 16px; }
+
+.duracion {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background-color: var(--dorado-claro);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ===== Pasos ===== */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  list-style: none;
+  margin-top: 40px;
+}
+
+.paso-numero {
+  font-family: var(--fuente-titulos);
+  font-size: 46px;
+  color: var(--dorado);
+}
+
+.pasos h3 { font-size: 21px; margin: 6px 0; }
+.pasos p { color: var(--texto-suave); }
+
+/* ===== Equipo ===== */
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.persona {
+  text-align: center;
+  padding: 36px 20px;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background-color: var(--verde);
+  color: var(--dorado-claro);
+  font-family: var(--fuente-titulos);
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.persona p {
+  color: var(--dorado);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* ===== Llamado final ===== */
+.llamado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 50px;
+  border-radius: 28px;
+  background-color: var(--verde);
+  color: var(--crema);
+}
+
+.llamado p { color: var(--dorado-claro); }
+
+.boton-claro {
+  background-color: var(--dorado);
+  border-color: var(--dorado);
+}
+
+/* ===== Celular ===== */
+@media (max-width: 800px) {
+  .portada-grid { grid-template-columns: 1fr; }
+  .seccion { padding: 60px 0; }
+  .llamado { padding: 32px; }
+}

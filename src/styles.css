@@ -1,1 +1,107 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== Colores y medidas de DentalCare ===== */
+:root {
+  --crema: #FAF8F3;
+  --crema-oscuro: #F1ECE2;
+  --verde: #263F38;
+  --verde-medio: #52645A;
+  --dorado: #B69A7C;
+  --dorado-claro: #E9DDCF;
+  --blanco: #FFFFFF;
+  --texto-suave: #6B7A72;
+  --sombra: 0 10px 30px rgba(38, 63, 56, 0.08);
+  --radio: 18px;
+  --fuente-titulos: 'Playfair Display', Georgia, serif;
+  --fuente-texto: 'Nunito Sans', Arial, sans-serif;
+}
+
+/* ===== Reinicio básico ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background-color: var(--crema);
+  color: var(--verde);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ===== Contenedor centrado ===== */
+.contenedor {
+  width: 90%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* ===== Botones reutilizables ===== */
+.boton {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 2px solid var(--verde);
+  background-color: var(--verde);
+  color: var(--crema);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+  background-color: var(--verde-medio);
+}
+
+.boton-secundario {
+  background-color: transparent;
+  color: var(--verde);
+}
+
+.boton-secundario:hover {
+  background-color: var(--verde);
+  color: var(--crema);
+}
+
+/* ===== Títulos de sección ===== */
+.etiqueta {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 10px;
+}
+
+.titulo-seccion {
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 14px;
+}
+
+.subtitulo-seccion {
+  color: var(--texto-suave);
+  max-width: 560px;
+}
+
+/* ===== Foco visible para teclado (accesibilidad) ===== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
+}

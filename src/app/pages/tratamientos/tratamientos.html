@@ -1,0 +1,34 @@
+<section class="cabecera">
+  <div class="contenedor">
+    <span class="etiqueta">Catálogo</span>
+    <h1 class="titulo-seccion">Nuestros tratamientos</h1>
+    <p class="subtitulo-seccion">
+      Conoce nuestros tratamientos y el tiempo aproximado de cada cita.
+    </p>
+  </div>
+</section>
+
+<section class="contenedor listado">
+
+  @if (cargando()) {
+    <p class="aviso">Cargando tratamientos...</p>
+
+  } @else if (error()) {
+    <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+
+  } @else if (tratamientos().length === 0) {
+    <p class="aviso">Por ahora no hay tratamientos disponibles.</p>
+
+  } @else {
+    <div class="tarjetas">
+      @for (tratamiento of tratamientos(); track tratamiento.id) {
+        <article class="tarjeta">
+          <h2>{{ tratamiento.nombre }}</h2>
+          <p>{{ tratamiento.descripcion }}</p>
+          <span class="duracion"> {{ tratamiento.duracion }} minutos</span>
+        </article>
+      }
+    </div>
+  }
+
+</section>

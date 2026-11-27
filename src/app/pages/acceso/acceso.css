@@ -1,0 +1,82 @@
+.acceso-contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 20px;
+  background: radial-gradient(circle at 85% 30%, var(--dorado-claro), transparent 45%);
+}
+
+.acceso-tarjeta {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.descripcion {
+  color: var(--texto-suave);
+  margin-bottom: 28px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+label {
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+input {
+  padding: 13px 16px;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 12px;
+  background-color: var(--crema);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+input:focus {
+  border-color: var(--dorado);
+}
+
+.boton {
+  margin-top: 18px;
+  width: 100%;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mensaje {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: #FBEAEA;
+  color: #8A2C2C;
+  font-weight: 600;
+}
+
+.enlace {
+  margin-top: 24px;
+  color: var(--texto-suave);
+}
+
+.enlace a {
+  color: var(--verde);
+  font-weight: 700;
+}

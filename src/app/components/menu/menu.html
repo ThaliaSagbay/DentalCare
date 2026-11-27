@@ -1,0 +1,54 @@
+<header class="encabezado">
+  <div class="contenedor barra">
+
+    <a class="logo" routerLink="/" (click)="cerrarMenu()">
+      <span class="logo-icono" aria-hidden="true">✦</span>
+      <span>
+        <span class="logo-nombre">DentalCare</span>
+        <span class="logo-lema">Clínica odontológica</span>
+      </span>
+    </a>
+
+    <button
+      class="boton-menu"
+      type="button"
+      (click)="alternarMenu()"
+      [attr.aria-expanded]="menuAbierto"
+      aria-controls="menu-principal"
+      aria-label="Abrir o cerrar el menú"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav
+      id="menu-principal"
+      aria-label="Menú principal"
+      [class.abierto]="menuAbierto"
+    >
+      <a routerLink="/" routerLinkActive="activo"
+         [routerLinkActiveOptions]="{ exact: true }"
+         ariaCurrentWhenActive="page" (click)="cerrarMenu()">Inicio</a>
+
+      <a routerLink="/tratamientos" routerLinkActive="activo"
+         ariaCurrentWhenActive="page" (click)="cerrarMenu()">Tratamientos</a>
+
+      @if (authService.usuarioActual()) {
+        <!-- Opciones para quien SÍ inició sesión -->
+        <a routerLink="/reservar" routerLinkActive="activo"
+           ariaCurrentWhenActive="page" (click)="cerrarMenu()">Reservar cita</a>
+
+        <button class="boton boton-nav" type="button" (click)="cerrarSesion()">
+          Cerrar sesión
+        </button>
+      } @else {
+        <!-- Opciones para visitantes -->
+        <a routerLink="/acceso" routerLinkActive="activo"
+           ariaCurrentWhenActive="page" (click)="cerrarMenu()">Iniciar sesión</a>
+
+        <a class="boton boton-nav" routerLink="/registro" routerLinkActive="activo"
+           ariaCurrentWhenActive="page" (click)="cerrarMenu()">Registrarse</a>
+      }
+    </nav>
+
+  </div>
+</header>

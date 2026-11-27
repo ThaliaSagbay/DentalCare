@@ -1,0 +1,43 @@
+.pie {
+  background-color: var(--verde);
+  color: var(--dorado-claro);
+  padding-top: 50px;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.pie-logo {
+  font-family: var(--fuente-titulos);
+  font-size: 26px;
+  color: var(--crema);
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 18px;
+  color: var(--crema);
+  margin-bottom: 12px;
+}
+
+a {
+  display: block;
+  color: var(--dorado-claro);
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+a:hover {
+  color: var(--crema);
+}
+
+.derechos {
+  text-align: center;
+  font-size: 13px;
+  padding: 18px;
+  border-top: 1px solid rgba(233, 221, 207, 0.2);
+}
