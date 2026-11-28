@@ -21,8 +21,7 @@ export class DetalleReserva {
   mensaje = signal('');
   error = signal('');
 
-  // Reserva que corresponde al id de la ruta (/mis-reservas/:id).
-  // Si no existe o las reglas no dejan leerla, queda en undefined.
+  
   reserva = toSignal(
     this.ruta.paramMap.pipe(
       switchMap(parametros =>
@@ -38,7 +37,7 @@ export class DetalleReserva {
     { initialValue: undefined }
   );
 
-  // Solo se puede cancelar si está CONFIRMADA y todavía no empieza
+  
   puedeCancelar = computed(() => {
     const reserva = this.reserva();
     return !!reserva
@@ -46,12 +45,12 @@ export class DetalleReserva {
       && reserva.inicio.toDate() > new Date();
   });
 
+  
+  confirmando = signal(false);
+
   async cancelar(reserva: Reserva) {
 
-    if (!confirm('¿Seguro que quieres cancelar esta reserva?')) {
-      return;
-    }
-
+    this.confirmando.set(false);
     this.cancelando.set(true);
     this.mensaje.set('');
     this.error.set('');

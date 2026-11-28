@@ -91,3 +91,22 @@ button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+
+.confirmar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pregunta {
+  width: 100%;
+  font-weight: 700;
+}
+
+.boton-peligro {
+  background-color: #8A2C2C;
+  border-color: #8A2C2C;
+  color: var(--blanco);
+}
