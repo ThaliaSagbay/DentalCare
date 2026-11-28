@@ -81,13 +81,18 @@
         <p class="aviso">Elige tratamiento, odontólogo y fecha para ver las horas.</p>
       }
 
-      <button
-        class="boton"
-        type="submit"
-        [disabled]="guardando() || cargandoHoras() || !horaElegida()"
-      >
-        {{ guardando() ? 'Reservando...' : 'Confirmar reserva' }}
-      </button>
+      @if (haySesion()) {
+        <button
+          class="boton"
+          type="submit"
+          [disabled]="guardando() || cargandoHoras() || !horaElegida()"
+        >
+          {{ guardando() ? 'Reservando...' : 'Confirmar reserva' }}
+        </button>
+      } @else {
+        <p class="aviso">Puedes consultar los horarios libres sin una cuenta. Para confirmar la cita, inicia sesión.</p>
+        <a class="boton" routerLink="/acceso">Inicia sesión para reservar</a>
+      }
 
     </form>
 

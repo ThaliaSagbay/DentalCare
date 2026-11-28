@@ -52,6 +52,9 @@
         </button>
       } @else {
         <!-- Opciones para visitantes -->
+        <a routerLink="/reservar" routerLinkActive="activo"
+           ariaCurrentWhenActive="page" (click)="cerrarMenu()">Disponibilidad</a>
+
         <a routerLink="/acceso" routerLinkActive="activo"
            ariaCurrentWhenActive="page" (click)="cerrarMenu()">Iniciar sesión</a>
 

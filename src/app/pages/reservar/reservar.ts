@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Timestamp } from '@angular/fire/firestore';
 import { catchError, firstValueFrom, of, tap } from 'rxjs';
 import { AuthService } from '../../services/auth';
@@ -17,7 +17,7 @@ interface HoraDisponible {
 }
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   selector: 'app-reservar',
   styleUrl: './reservar.css',
   templateUrl: './reservar.html',
@@ -31,6 +31,11 @@ export class Reservar {
   private reservasService = inject(ReservasService);
   private router = inject(Router);
   private ruta = inject(ActivatedRoute);
+
+  
+  // true si hay una sesión iniciada. El visitante puede ver las horas libres,
+  // pero necesita iniciar sesión para confirmar la reserva.
+  haySesion = computed(() => !!this.authService.usuarioActual());
 
   // Lo que el usuario va eligiendo.
   // Si se llega desde el detalle (/reservar?tratamiento=ID), el tratamiento ya viene elegido.

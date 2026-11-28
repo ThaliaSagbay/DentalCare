@@ -29,13 +29,14 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/acceso/acceso').then(m => m.Acceso)
   },
-  // Rutas solo para clientes: necesitan sesión y que NO sea administrador
+  
   {
     path: 'reservar',
-    canActivate: [authGuard, clienteGuard],
+    canActivate: [clienteGuard],
     loadComponent: () =>
       import('./pages/reservar/reservar').then(m => m.Reservar)
   },
+  
   {
     path: 'mis-reservas',
     canActivate: [authGuard, clienteGuard],
@@ -48,7 +49,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/detalle-reserva/detalle-reserva').then(m => m.DetalleReserva)
   },
-  // Rutas del administrador: necesitan sesión y rol "admin"
+  
   {
     path: 'admin',
     canActivate: [authGuard, adminGuard],
