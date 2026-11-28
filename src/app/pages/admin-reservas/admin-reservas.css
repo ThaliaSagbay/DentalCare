@@ -1,0 +1,88 @@
+.pagina {
+  padding: 50px 0 70px;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+input[type="date"],
+select {
+  padding: 12px 14px;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 12px;
+  background-color: var(--crema);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+select:focus-visible {
+  outline: 3px solid var(--dorado);
+}
+
+.boton {
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.mensaje {
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: #FBEAEA;
+  color: #8A2C2C;
+  font-weight: 600;
+}
+
+.exito {
+  background-color: #E5F2EA;
+  color: #1F5A38;
+}
+
+.aviso {
+  color: var(--texto-suave);
+}
+
+.tabla-caja {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--blanco);
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--dorado-claro);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oculto {
+  position: absolute;
+  left: -9999px;
+}

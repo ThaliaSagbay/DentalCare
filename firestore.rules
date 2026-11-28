@@ -1,0 +1,113 @@
+rules_version = '2';
+
+// Reglas de seguridad de DentalCare (Fase I)
+// Roles: visitante (sin sesión), cliente y administrador (campo "rol" en usuarios/{uid})
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Funciones de ayuda ----------
+
+    function estaAutenticado() {
+      return request.auth != null;
+    }
+
+    function esAdministrador() {
+      return estaAutenticado()
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'administrador';
+    }
+
+    // ---------- Usuarios ----------
+
+    match /usuarios/{userId} {
+      // El registro público SIEMPRE crea clientes
+      allow create: if estaAutenticado()
+        && request.auth.uid == userId
+        && request.resource.data.rol == 'cliente';
+
+      allow read: if estaAutenticado()
+        && (request.auth.uid == userId || esAdministrador());
+
+      // Cada uno edita su perfil, pero no puede cambiarse el rol
+      allow update: if estaAutenticado()
+        && request.auth.uid == userId
+        && request.resource.data.rol == resource.data.rol;
+
+      allow delete: if false;
+    }
+
+    // ---------- Catálogo (todos leen, solo el administrador escribe, nunca se borra) ----------
+
+    match /tratamientos/{id} {
+      allow read: if true;
+      allow create, update: if esAdministrador();
+      allow delete: if false;
+    }
+
+    match /odontologos/{id} {
+      allow read: if true;
+      allow create, update: if esAdministrador();
+      allow delete: if false;
+    }
+
+    match /horarios/{id} {
+      allow read: if true;
+      allow create, update: if esAdministrador();
+      allow delete: if false;
+    }
+
+    // ---------- Reservas ----------
+
+    match /reservas/{id} {
+      // Un cliente crea reservas a su nombre, confirmadas y en el futuro
+      allow create: if estaAutenticado()
+        && request.resource.data.clienteId == request.auth.uid
+        && request.resource.data.estado == 'CONFIRMADA'
+        && request.resource.data.inicio > request.time
+        && request.resource.data.fin > request.resource.data.inicio;
+
+      // El cliente solo ve SUS reservas; el administrador ve todas
+      allow read: if estaAutenticado()
+        && (resource.data.clienteId == request.auth.uid || esAdministrador());
+
+      // Solo se cambia el estado, y solo si la reserva está CONFIRMADA
+      allow update: if estaAutenticado()
+        && resource.data.estado == 'CONFIRMADA'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'fechaCancelacion'])
+        && (
+          // Cliente: cancela su propia reserva antes de que empiece
+          (resource.data.clienteId == request.auth.uid
+            && request.resource.data.estado == 'CANCELADA'
+            && resource.data.inicio > request.time)
+          ||
+          // Administrador: cancela cualquiera, o la marca atendida cuando ya terminó
+          (esAdministrador()
+            && (request.resource.data.estado == 'CANCELADA'
+                || (request.resource.data.estado == 'ATENDIDA' && resource.data.fin <= request.time)))
+        );
+
+      // Las reservas nunca se borran (se conserva el historial)
+      allow delete: if false;
+    }
+
+    // ---------- Ocupaciones (horas ocupadas, sin datos del cliente) ----------
+
+    match /ocupaciones/{id} {
+      // Cualquiera puede ver qué horas están ocupadas para calcular disponibilidad
+      allow read: if true;
+
+      // Se crea en el mismo batch que su reserva (mismo id) y con los mismos datos
+      allow create: if estaAutenticado()
+        && getAfter(/databases/$(database)/documents/reservas/$(id)).data.clienteId == request.auth.uid
+        && request.resource.data.odontologoId == getAfter(/databases/$(database)/documents/reservas/$(id)).data.odontologoId
+        && request.resource.data.inicio == getAfter(/databases/$(database)/documents/reservas/$(id)).data.inicio
+        && request.resource.data.fin == getAfter(/databases/$(database)/documents/reservas/$(id)).data.fin;
+
+      // Se borra al cancelar: el dueño de la reserva o el administrador
+      allow delete: if esAdministrador()
+        || (estaAutenticado()
+          && get(/databases/$(database)/documents/reservas/$(id)).data.clienteId == request.auth.uid);
+
+      allow update: if false;
+    }
+  }
+}

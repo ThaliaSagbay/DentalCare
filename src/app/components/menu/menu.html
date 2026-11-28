@@ -34,8 +34,18 @@
 
       @if (authService.usuarioActual()) {
         <!-- Opciones para quien SÍ inició sesión -->
-        <a routerLink="/reservar" routerLinkActive="activo"
-           ariaCurrentWhenActive="page" (click)="cerrarMenu()">Reservar cita</a>
+        @if (authService.perfil()?.rol === 'administrador') {
+          <!-- El administrador gestiona; no reserva citas -->
+          <a routerLink="/admin" routerLinkActive="activo"
+             ariaCurrentWhenActive="page" (click)="cerrarMenu()">Administración</a>
+        } @else {
+          <!-- Opciones del cliente -->
+          <a routerLink="/reservar" routerLinkActive="activo"
+             ariaCurrentWhenActive="page" (click)="cerrarMenu()">Reservar cita</a>
+
+          <a routerLink="/mis-reservas" routerLinkActive="activo"
+             ariaCurrentWhenActive="page" (click)="cerrarMenu()">Mis reservas</a>
+        }
 
         <button class="boton boton-nav" type="button" (click)="cerrarSesion()">
           Cerrar sesión

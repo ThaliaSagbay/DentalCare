@@ -50,3 +50,18 @@
   font-size: 14px;
   font-weight: 700;
 }
+.ver-detalle {
+  display: block;
+  margin-top: 18px;
+  color: var(--verde);
+  font-weight: 700;
+}
+
+/* Texto solo para lectores de pantalla (el nombre del tratamiento en el enlace) */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

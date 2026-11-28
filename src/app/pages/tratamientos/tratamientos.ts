@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { catchError, of, tap } from 'rxjs';
 import { TratamientosService } from '../../services/tratamientos';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-tratamientos',
   styleUrl: './tratamientos.css',
   templateUrl: './tratamientos.html',

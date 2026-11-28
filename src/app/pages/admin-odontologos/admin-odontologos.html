@@ -1,0 +1,188 @@
+<section class="contenedor pagina">
+
+  <a class="volver" routerLink="/admin">&larr; Volver al panel</a>
+
+  <span class="etiqueta">Administración</span>
+  <h1 class="titulo-seccion">Odontólogos y horarios</h1>
+
+  @if (exito()) {
+    <p class="mensaje exito" role="status">{{ exito() }}</p>
+  }
+  @if (error()) {
+    <p class="mensaje" role="alert">{{ error() }}</p>
+  }
+
+  <form (ngSubmit)="guardar()" #formulario="ngForm">
+    <h2>{{ idEditando ? 'Editar odontólogo' : 'Nuevo odontólogo' }}</h2>
+
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" [(ngModel)]="nombre" required #campoNombre="ngModel">
+    @if (campoNombre.invalid && campoNombre.touched) {
+      <span class="validacion" role="alert">El nombre es obligatorio.</span>
+    }
+
+    <label for="especialidad">Especialidad</label>
+    <input type="text" id="especialidad" name="especialidad" [(ngModel)]="especialidad" required #campoEspecialidad="ngModel">
+    @if (campoEspecialidad.invalid && campoEspecialidad.touched) {
+      <span class="validacion" role="alert">La especialidad es obligatoria.</span>
+    }
+
+    <fieldset>
+      <legend>Tratamientos que atiende</legend>
+      <p class="nota">Si no marcas ninguno, atiende todos.</p>
+      @for (tratamiento of tratamientos(); track tratamiento.id) {
+        <label class="casilla">
+          <input
+            type="checkbox"
+            [checked]="tratamientosElegidos.includes(tratamiento.id)"
+            (change)="marcarTratamiento(tratamiento.id, $any($event.target).checked)"
+          >
+          {{ tratamiento.nombre }}
+        </label>
+      }
+    </fieldset>
+
+    <label class="casilla">
+      <input type="checkbox" name="activo" [(ngModel)]="activo">
+      Activo
+    </label>
+
+    <div class="botones">
+      <button class="boton" type="submit" [disabled]="formulario.invalid || guardando()">
+        {{ guardando() ? 'Guardando...' : (idEditando ? 'Guardar cambios' : 'Crear odontólogo') }}
+      </button>
+      @if (idEditando) {
+        <button class="boton boton-secundario" type="button" (click)="limpiar()">Cancelar edición</button>
+      }
+    </div>
+  </form>
+
+  <h2>Lista de odontólogos</h2>
+
+  @if (cargando()) {
+    <p class="aviso">Cargando odontólogos...</p>
+  } @else if (odontologos().length === 0) {
+    <p class="aviso">Todavía no hay odontólogos.</p>
+  } @else {
+    <div class="tabla-caja">
+      <table>
+        <caption class="oculto">Lista de odontólogos</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Especialidad</th>
+            <th scope="col">Tratamientos</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (odontologo of odontologos(); track odontologo.id) {
+            <tr>
+              <th scope="row">{{ odontologo.nombre }}</th>
+              <td>{{ odontologo.especialidad }}</td>
+              <td>
+                @if (odontologo.tratamientos && odontologo.tratamientos.length > 0) {
+                  @for (id of odontologo.tratamientos; track id) {
+                    {{ nombreTratamiento(id) }}{{ $last ? '' : ', ' }}
+                  }
+                } @else {
+                  Todos
+                }
+              </td>
+              <td>{{ odontologo.activo !== false ? 'Activo' : 'Inactivo' }}</td>
+              <td class="acciones">
+                <button class="boton boton-secundario" type="button" (click)="editar(odontologo)">Editar</button>
+                <button class="boton boton-secundario" type="button" (click)="cambiarEstado(odontologo)">
+                  {{ odontologo.activo !== false ? 'Desactivar' : 'Activar' }}
+                </button>
+                <button class="boton boton-secundario" type="button" (click)="verHorarios(odontologo)">Ver horarios</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Horarios del odontólogo seleccionado -->
+  @if (seleccionado(); as odontologo) {
+    <h2>Horarios de {{ odontologo.nombre }}</h2>
+
+    @if (exitoHorario()) {
+      <p class="mensaje exito" role="status">{{ exitoHorario() }}</p>
+    }
+    @if (errorHorario()) {
+      <p class="mensaje" role="alert">{{ errorHorario() }}</p>
+    }
+
+    @if (cargandoHorarios()) {
+      <p class="aviso">Cargando horarios...</p>
+    } @else if (horarios().length === 0) {
+      <p class="aviso">Este odontólogo todavía no tiene franjas de atención.</p>
+    } @else {
+      <div class="tabla-caja">
+        <table>
+          <caption class="oculto">Franjas de atención de {{ odontologo.nombre }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Día</th>
+              <th scope="col">Inicio</th>
+              <th scope="col">Fin</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (horario of horarios(); track horario.id) {
+              <tr>
+                <th scope="row">{{ horario.diaSemana === 'Miercoles' ? 'Miércoles' : horario.diaSemana }}</th>
+                <td>{{ horario.horaInicio }}</td>
+                <td>{{ horario.horaFin }}</td>
+                <td>{{ horario.activo !== false ? 'Activa' : 'Inactiva' }}</td>
+                <td class="acciones">
+                  <button class="boton boton-secundario" type="button" (click)="editarHorario(horario)">Editar</button>
+                  <button class="boton boton-secundario" type="button" (click)="cambiarEstadoHorario(horario)">
+                    {{ horario.activo !== false ? 'Desactivar' : 'Activar' }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <form (ngSubmit)="guardarHorario()" #formularioHorario="ngForm">
+      <h3>{{ idHorarioEditando ? 'Editar franja' : 'Nueva franja' }}</h3>
+
+      <label for="dia">Día</label>
+      <select id="dia" name="dia" [(ngModel)]="diaSemana" required>
+        @for (dia of dias; track dia.valor) {
+          <option [value]="dia.valor">{{ dia.texto }}</option>
+        }
+      </select>
+
+      <label for="horaInicio">Hora de inicio</label>
+      <input type="time" id="horaInicio" name="horaInicio" [(ngModel)]="horaInicio" required>
+
+      <label for="horaFin">Hora de fin</label>
+      <input type="time" id="horaFin" name="horaFin" [(ngModel)]="horaFin" required>
+
+      <label class="casilla">
+        <input type="checkbox" name="activoHorario" [(ngModel)]="activoHorario">
+        Activa
+      </label>
+
+      <div class="botones">
+        <button class="boton" type="submit" [disabled]="formularioHorario.invalid">
+          {{ idHorarioEditando ? 'Guardar franja' : 'Agregar franja' }}
+        </button>
+        @if (idHorarioEditando) {
+          <button class="boton boton-secundario" type="button" (click)="limpiarHorario()">Cancelar edición</button>
+        }
+      </div>
+    </form>
+  }
+
+</section>

@@ -1,0 +1,39 @@
+.cabecera {
+  padding: 60px 0 20px;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 20px 0 70px;
+}
+
+.tarjeta {
+  display: block;
+  padding: 28px;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+  color: var(--verde);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+}
+
+.tarjeta:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+.tarjeta h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.tarjeta p {
+  color: var(--texto-suave);
+}

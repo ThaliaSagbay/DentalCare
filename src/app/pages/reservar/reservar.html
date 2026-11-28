@@ -1,1 +1,104 @@
-<p>reservar works!</p>
+<section class="cabecera">
+  <div class="contenedor">
+    <span class="etiqueta">Reservas</span>
+    <h1 class="titulo-seccion">Reserva tu cita</h1>
+    <p class="subtitulo-seccion">
+      Elige el tratamiento, el odontólogo y el día. Luego selecciona una hora disponible.
+    </p>
+  </div>
+</section>
+
+<section class="contenedor formulario-reserva">
+
+  @if (cargando()) {
+    <p class="aviso">Cargando...</p>
+
+  } @else {
+
+    <form (ngSubmit)="confirmar()">
+
+      <label for="tratamiento">1. Tratamiento</label>
+      <select
+        id="tratamiento"
+        name="tratamiento"
+        [ngModel]="tratamientoId()"
+        (ngModelChange)="cambiarTratamiento($event)"
+      >
+        <option value="">Selecciona un tratamiento</option>
+        @for (t of tratamientos(); track t.id) {
+          <option [value]="t.id">{{ t.nombre }} ({{ t.duracionMinutos }} min)</option>
+        }
+      </select>
+
+      <label for="odontologo">2. Odontólogo</label>
+      <select
+        id="odontologo"
+        name="odontologo"
+        [ngModel]="odontologoId()"
+        (ngModelChange)="cambiarOdontologo($event)"
+        [disabled]="!tratamientoId()"
+      >
+        <option value="">Selecciona un odontólogo</option>
+        @for (o of odontologosCompatibles(); track o.id) {
+          <option [value]="o.id">{{ o.nombre }} - {{ o.especialidad }}</option>
+        }
+      </select>
+
+      <label for="fecha">3. Fecha</label>
+      <input
+        type="date"
+        id="fecha"
+        name="fecha"
+        [min]="hoy"
+        [ngModel]="fecha()"
+        (ngModelChange)="cambiarFecha($event)"
+      >
+
+      <h2 class="titulo-horas">4. Hora</h2>
+
+      @if (cargandoHoras()) {
+        <p class="aviso">Buscando horarios...</p>
+
+      } @else if (horasCalculadas() && horas().length === 0) {
+        <p class="aviso">No hay horarios disponibles para ese día</p>
+
+      } @else if (horas().length > 0) {
+        <div class="horas">
+          @for (hora of horas(); track hora.texto) {
+            <button
+              type="button"
+              class="hora"
+              [class.hora-elegida]="horaElegida()?.texto === hora.texto"
+              [attr.aria-pressed]="horaElegida()?.texto === hora.texto"
+              (click)="elegirHora(hora)"
+            >
+              {{ hora.texto }}
+            </button>
+          }
+        </div>
+
+      } @else {
+        <p class="aviso">Elige tratamiento, odontólogo y fecha para ver las horas.</p>
+      }
+
+      <button
+        class="boton"
+        type="submit"
+        [disabled]="guardando() || cargandoHoras() || !horaElegida()"
+      >
+        {{ guardando() ? 'Reservando...' : 'Confirmar reserva' }}
+      </button>
+
+    </form>
+
+    @if (error()) {
+      <p class="mensaje mensaje-error" role="alert">{{ error() }}</p>
+    }
+
+    @if (mensaje()) {
+      <p class="mensaje mensaje-exito" role="status">{{ mensaje() }}</p>
+    }
+
+  }
+
+</section>

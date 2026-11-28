@@ -1,0 +1,42 @@
+<section class="cabecera">
+  <div class="contenedor">
+    <span class="etiqueta">Mis citas</span>
+    <h1 class="titulo-seccion">Mis reservas</h1>
+    <p class="subtitulo-seccion">Consulta el estado de tus citas o revisa su detalle.</p>
+  </div>
+</section>
+
+<section class="contenedor listado">
+
+  @if (cargando()) {
+    <p class="aviso">Cargando tus reservas...</p>
+
+  } @else if (error()) {
+    <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+
+  } @else if (reservas().length === 0) {
+    <p class="aviso">
+      Todavía no tienes reservas.
+      <a class="enlace" routerLink="/reservar">Reserva tu primera cita</a>
+    </p>
+
+  } @else {
+    <div class="tarjetas">
+      @for (reserva of reservas(); track reserva.id) {
+        <article class="tarjeta">
+          <span [class]="'estado estado-' + reserva.estado.toLowerCase()">
+            {{ reserva.estado }}
+          </span>
+          <h2>{{ reserva.tratamientoNombre }}</h2>
+          <p>Odontólogo: {{ reserva.odontologoNombre }}</p>
+          <p>Fecha: {{ reserva.inicio.toDate() | date:'dd/MM/yyyy' }}</p>
+          <p>
+            Hora: {{ reserva.inicio.toDate() | date:'HH:mm' }} - {{ reserva.fin.toDate() | date:'HH:mm' }}
+          </p>
+          <a class="boton boton-secundario" [routerLink]="['/mis-reservas', reserva.id]">Ver detalle</a>
+        </article>
+      }
+    </div>
+  }
+
+</section>

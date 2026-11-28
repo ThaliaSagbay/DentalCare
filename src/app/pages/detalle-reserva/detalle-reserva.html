@@ -1,0 +1,58 @@
+<section class="contenedor detalle">
+
+  <a class="volver" routerLink="/mis-reservas">&larr; Volver a mis reservas</a>
+
+  @if (cargando()) {
+    <p class="aviso">Cargando reserva...</p>
+
+  } @else if (!reserva()) {
+    <p class="aviso aviso-error" role="alert">
+      No se encontró la reserva o no tienes permiso para verla.
+    </p>
+
+  } @else {
+    @let r = reserva()!;
+
+    <article class="tarjeta">
+      <span [class]="'estado estado-' + r.estado.toLowerCase()">{{ r.estado }}</span>
+      <h1>{{ r.tratamientoNombre }}</h1>
+
+      <dl>
+        <dt>Odontólogo</dt>
+        <dd>{{ r.odontologoNombre }}</dd>
+
+        <dt>Fecha</dt>
+        <dd>{{ r.inicio.toDate() | date:'dd/MM/yyyy' }}</dd>
+
+        <dt>Hora</dt>
+        <dd>{{ r.inicio.toDate() | date:'HH:mm' }} - {{ r.fin.toDate() | date:'HH:mm' }}</dd>
+
+        <dt>Duración</dt>
+        <dd>{{ r.duracion }} minutos</dd>
+
+        <dt>Cliente</dt>
+        <dd>{{ r.clienteNombre }} ({{ r.clienteEmail }})</dd>
+      </dl>
+
+      @if (puedeCancelar()) {
+        <button
+          class="boton boton-secundario"
+          type="button"
+          [disabled]="cancelando()"
+          (click)="cancelar(r)"
+        >
+          {{ cancelando() ? 'Cancelando...' : 'Cancelar reserva' }}
+        </button>
+      }
+
+      @if (mensaje()) {
+        <p class="mensaje mensaje-exito" role="status">{{ mensaje() }}</p>
+      }
+
+      @if (error()) {
+        <p class="mensaje mensaje-error" role="alert">{{ error() }}</p>
+      }
+    </article>
+  }
+
+</section>

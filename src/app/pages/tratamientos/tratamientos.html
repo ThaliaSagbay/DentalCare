@@ -25,7 +25,10 @@
         <article class="tarjeta">
           <h2>{{ tratamiento.nombre }}</h2>
           <p>{{ tratamiento.descripcion }}</p>
-          <span class="duracion"> {{ tratamiento.duracion }} minutos</span>
+          <span class="duracion"> {{ tratamiento.duracionMinutos }} minutos</span>
+          <a class="ver-detalle" [routerLink]="['/tratamientos', tratamiento.id]">
+            Ver detalle<span class="oculto"> de {{ tratamiento.nombre }}</span>
+          </a>
         </article>
       }
     </div>

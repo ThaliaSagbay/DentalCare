@@ -1,0 +1,75 @@
+<section class="contenedor pagina">
+
+  <a class="volver" routerLink="/admin">&larr; Volver al panel</a>
+
+  <span class="etiqueta">Administración</span>
+  <h1 class="titulo-seccion">Reservas</h1>
+
+  <div class="filtros">
+    <div>
+      <label for="fecha">Fecha</label>
+      <input type="date" id="fecha" [value]="fecha()" (change)="cambiarFecha($any($event.target).value)">
+    </div>
+
+    <div>
+      <label for="estado">Estado</label>
+      <select id="estado" [ngModel]="estadoFiltro()" (ngModelChange)="estadoFiltro.set($event)">
+        <option value="TODOS">Todos</option>
+        <option value="CONFIRMADA">CONFIRMADA</option>
+        <option value="CANCELADA">CANCELADA</option>
+        <option value="ATENDIDA">ATENDIDA</option>
+      </select>
+    </div>
+  </div>
+
+  @if (exito()) {
+    <p class="mensaje exito" role="status">{{ exito() }}</p>
+  }
+  @if (error()) {
+    <p class="mensaje" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="aviso">Cargando reservas...</p>
+  } @else if (reservasMostradas().length === 0) {
+    <p class="aviso">No hay reservas para este día</p>
+  } @else {
+    <div class="tabla-caja">
+      <table>
+        <caption class="oculto">Reservas del día {{ fecha() }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Hora</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Tratamiento</th>
+            <th scope="col">Odontólogo</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reserva of reservasMostradas(); track reserva.id) {
+            <tr>
+              <th scope="row">{{ hora(reserva, 'inicio') }} - {{ hora(reserva, 'fin') }}</th>
+              <td>{{ reserva.clienteNombre }}</td>
+              <td>{{ reserva.tratamientoNombre }}</td>
+              <td>{{ reserva.odontologoNombre }}</td>
+              <td>{{ reserva.estado }}</td>
+              <td class="acciones">
+                @if (reserva.estado === 'CONFIRMADA') {
+                  <button class="boton boton-secundario" type="button" (click)="cancelar(reserva)">Cancelar</button>
+                  @if (yaTermino(reserva)) {
+                    <button class="boton boton-secundario" type="button" (click)="marcarAtendida(reserva)">Marcar atendida</button>
+                  }
+                } @else {
+                  -
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</section>

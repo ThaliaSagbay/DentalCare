@@ -1,6 +1,5 @@
 @if (authService.usuarioActual()) {
 
-  <!-- ===================== VISTA DEL CLIENTE ===================== -->
   <section class="portada portada-cliente">
     <div class="contenedor">
       <span class="etiqueta">Tu espacio en DentalCare</span>
@@ -34,7 +33,6 @@
 
 } @else {
 
-  <!-- ===================== VISTA DEL VISITANTE ===================== -->
   <section class="portada">
     <div class="contenedor portada-grid">
 
@@ -75,7 +73,7 @@
           <article class="tarjeta">
             <h3>{{ tratamiento.nombre }}</h3>
             <p>{{ tratamiento.descripcion }}</p>
-            <span class="duracion">{{ tratamiento.duracion }} min</span>
+            <span class="duracion">{{ tratamiento.duracionMinutos }} min</span>
           </article>
         }
       </div>

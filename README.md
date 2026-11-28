@@ -1,59 +1,175 @@
-# DentalcareApp
+# DentalCare — Plataforma de reservas para clínica odontológica
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Proyecto Integrador · Programación y Plataformas Web (UPS) · **Fase I: Angular + Firebase**
 
-## Development server
+Aplicación web para consultar tratamientos, ver la disponibilidad de los odontólogos y reservar, consultar o cancelar citas. El administrador gestiona el catálogo, los horarios y las reservas.
 
-To start a local development server, run:
+**Versión publicada:** https://dentalcare-b8f6f.web.app
 
-```bash
-ng serve
-```
+## Integrantes
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Nombre | Rol en el equipo |
+|---|---|
+| _(completar)_ | _(completar)_ |
+| _(completar)_ | _(completar)_ |
 
-## Code scaffolding
+## Contexto del dominio
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Proyecto común | DentalCare |
+|---|---|
+| Servicio | Tratamiento |
+| Recurso reservable | Odontólogo |
+| Franja de atención | Horario |
+| Reserva | Cita |
 
-```bash
-ng generate component component-name
-```
+Flujo principal: ver tratamientos → elegir tratamiento y odontólogo → elegir fecha → elegir hora disponible → confirmar → consultar o cancelar en "Mis reservas".
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Versiones utilizadas
 
-```bash
-ng generate --help
-```
+| Herramienta | Versión |
+|---|---|
+| Node.js | 26.13.1 |
+| npm | 11.20.0 |
+| Angular / Angular CLI | 22.3.0 |
+| TypeScript | 6.0 |
+| @angular/fire | 22.0.0-rc.1 |
+| Firebase (SDK web) | 12.18 |
+| Firebase CLI (firebase-tools) | 15.37.0 |
+| Vitest | 5.0 |
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Instalación y ejecución
 
 ```bash
-ng e2e
+npm install          # instala dependencias
+npm start            # servidor de desarrollo en http://localhost:4200
+npm run build        # compila en dist/dentalcare-app/browser
+npm test             # pruebas con Vitest
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Estructura del proyecto
 
-## Additional Resources
+```
+src/app/
+├── app.config.ts        # providers: router, Firebase App, Auth y Firestore
+├── app.routes.ts        # rutas (lazy) y guards
+├── components/          # menu (encabezado/navegación) y pie
+├── guards/              # auth-guard (sesión) y admin-guard (rol administrador)
+├── services/            # ÚNICO lugar donde se usa Firebase
+│   ├── auth.ts          # registro, login, logout, perfil y rol
+│   ├── tratamientos.ts  # catálogo de tratamientos
+│   ├── odontologos.ts   # odontólogos activos
+│   ├── horarios.ts      # franjas de atención
+│   ├── reservas.ts      # disponibilidad, solapamiento, crear/cancelar/atender
+│   └── admin.ts         # gestión de catálogo y horarios
+└── pages/
+    ├── inicio, tratamientos, detalle-tratamiento
+    ├── registro, acceso
+    ├── reservar, mis-reservas, detalle-reserva
+    └── admin, admin-tratamientos, admin-odontologos, admin-reservas
+firestore.rules          # reglas de seguridad por rol y propiedad
+firebase.json            # hosting (rewrite a index.html) y reglas
+horarios.cjs             # script para cargar horarios de ejemplo
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Los componentes **nunca** llaman a Firebase directamente: siempre pasan por un servicio de `src/app/services`. Así en la Fase II solo habrá que cambiar los servicios para usar la API de Spring Boot.
+
+### Rutas
+
+| Ruta | Acceso |
+|---|---|
+| `/`, `/tratamientos`, `/tratamientos/:id` | Público |
+| `/registro`, `/acceso` | Público |
+| `/reservar`, `/mis-reservas`, `/mis-reservas/:id` | Usuario con sesión |
+| `/admin`, `/admin/tratamientos`, `/admin/odontologos`, `/admin/reservas` | Solo administrador |
+
+## Configuración de Firebase
+
+1. Crear un proyecto en [Firebase Console](https://console.firebase.google.com).
+2. Activar **Authentication → Correo/contraseña**.
+3. Crear **Cloud Firestore**.
+4. Registrar una app web y copiar su configuración en `src/environments/environment.ts`:
+
+   ```ts
+   export const environment = {
+     firebase: {
+       apiKey: '...',
+       authDomain: 'TU-PROYECTO.firebaseapp.com',
+       projectId: 'TU-PROYECTO',
+       storageBucket: 'TU-PROYECTO.firebasestorage.app',
+       messagingSenderId: '...',
+       appId: '...'
+     }
+   };
+   ```
+   > La configuración web de Firebase no es un secreto (la protegen las reglas de Firestore). Lo que **no** se sube nunca es `serviceAccountKey.json` (está en `.gitignore`).
+
+5. Cambiar el id del proyecto en `.firebaserc` y publicar reglas y hosting:
+
+   ```bash
+   npm i -g firebase-tools
+   firebase login
+   firebase deploy --only firestore:rules
+   npm run build
+   firebase deploy --only hosting
+   ```
+
+### Colecciones de Firestore
+
+| Colección | Campos |
+|---|---|
+| `usuarios/{uid}` | `nombre`, `email`, `rol` (`cliente` \| `administrador`), `fechaCreacion` |
+| `tratamientos` | `nombre`, `descripcion`, `duracionMinutos`, `activo` |
+| `odontologos` | `nombre`, `especialidad`, `activo`, `tratamientos` (ids que atiende; vacío = todos) |
+| `horarios` | `odontologoId`, `diaSemana` (`Lunes`..`Viernes`), `horaInicio`, `horaFin` (`HH:mm`), `activo` |
+| `reservas` | `clienteId`, `clienteNombre`, `clienteEmail`, `tratamientoId`, `tratamientoNombre`, `duracion`, `odontologoId`, `odontologoNombre`, `fecha`, `inicio`, `fin`, `estado`, `fechaCreacion` |
+| `ocupaciones/{idReserva}` | `odontologoId`, `fecha`, `inicio`, `fin` (horas ocupadas **sin datos del cliente**, para calcular disponibilidad) |
+
+### Datos de ejemplo
+
+Los horarios de ejemplo se cargan con `node horarios.cjs`. Este script usa `firebase-admin` y necesita una clave de cuenta de servicio en `serviceAccountKey.json` (Configuración del proyecto → Cuentas de servicio → Generar clave). **Ese archivo no se sube al repositorio.** Todos los datos son ficticios.
+
+## Procedimiento para asignar el rol administrador
+
+El registro público **siempre** crea usuarios con `rol: 'cliente'`, y las reglas de Firestore impiden que un usuario se cambie el rol a sí mismo. El administrador se asigna de forma controlada desde la consola:
+
+1. El usuario se registra normalmente en `/registro`.
+2. En Firebase Console → **Authentication → Users**, copiar su **UID**.
+3. En **Firestore Database → usuarios → {UID}**, editar el campo `rol` y escribir exactamente `administrador` (minúsculas, sin tilde).
+4. El usuario cierra sesión y vuelve a entrar; aparece el enlace "Administración" en el menú.
+
+La consola de Firebase no pasa por las reglas de seguridad, por eso solo quien tenga acceso al proyecto puede hacer este cambio.
+
+## Reglas de negocio implementadas
+
+- Un odontólogo **no puede tener dos reservas activas superpuestas**: se rechaza si `nuevoInicio < finExistente && nuevoFin > inicioExistente`. Una cita puede empezar justo cuando termina otra.
+- `fin = inicio + duración del tratamiento`, el inicio debe ser futuro y todo el intervalo debe caber en una franja de atención.
+- Estados: `CONFIRMADA` (al crear), `CANCELADA` (libera el horario) y `ATENDIDA` (conserva la ocupación). Los dos últimos son finales.
+- El cliente cancela sus reservas confirmadas antes de que empiecen; el administrador cancela cualquiera y marca como atendida cuando ya terminó.
+- Tratamientos y odontólogos se **desactivan**, no se eliminan.
+- No se permite cambiar un horario si deja fuera reservas futuras confirmadas.
+
+### Seguridad (`firestore.rules`)
+
+- Catálogo, horarios y ocupaciones: lectura pública, escritura solo administrador.
+- Reservas: cada cliente lee y cancela **solo las suyas**; el administrador lee y gestiona todas. Las reservas nunca se borran.
+- `usuarios`: cada uno lee su perfil; nadie puede asignarse el rol administrador.
+
+### Zona horaria
+
+El negocio trabaja en **America/Guayaquil (UTC-5)**. Las fechas se construyen en hora local del navegador (`new Date(año, mes, día, h, m)`) y se guardan como `Timestamp` de Firestore.
+
+## Limitaciones conocidas (Fase I)
+
+- La validación de solapamiento se hace en el cliente con los datos de Firestore; **no** se controla la concurrencia (dos personas reservando el mismo horario en el mismo instante). Se resolverá en la Fase II con el backend.
+- Se asume que el navegador está en la zona horaria America/Guayaquil.
+- Si un visitante pulsa "Reservar" sin sesión, después de iniciar sesión no vuelve automáticamente al formulario con el tratamiento elegido.
+- No hay pagos, notificaciones, cuentas por profesional ni recuperación de contraseña.
+
+## Prototipo y evolución a Angular
+
+El prototipo inicial en HTML/CSS/JS está en la carpeta `prototipo/`. _(Describir aquí qué se conservó del prototipo y qué cambió al pasar a Angular.)_
+
+## Documentación adicional
+
+- Declaración de uso de IA: [`DECLARACION-IA.md`](DECLARACION-IA.md)
+- Diseño, evidencias y revisión de usabilidad: _(agregar enlaces)_

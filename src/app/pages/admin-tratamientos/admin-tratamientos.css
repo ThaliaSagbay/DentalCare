@@ -1,0 +1,131 @@
+.pagina {
+  padding: 50px 0 70px;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--verde);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 30px 0 14px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 560px;
+  padding: 24px;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+form h2 {
+  margin-top: 0;
+}
+
+label {
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 12px;
+  background-color: var(--crema);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea:focus-visible {
+  outline: 3px solid var(--dorado);
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.boton {
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.validacion {
+  color: #8A2C2C;
+  font-size: 14px;
+}
+
+.mensaje {
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: #FBEAEA;
+  color: #8A2C2C;
+  font-weight: 600;
+}
+
+.exito {
+  background-color: #E5F2EA;
+  color: #1F5A38;
+}
+
+.aviso {
+  color: var(--texto-suave);
+}
+
+.tabla-caja {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--blanco);
+  border-radius: var(--radio);
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--dorado-claro);
+}
+
+tbody th {
+  font-weight: 700;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oculto {
+  position: absolute;
+  left: -9999px;
+}

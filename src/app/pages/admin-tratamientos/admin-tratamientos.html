@@ -1,0 +1,88 @@
+<section class="contenedor pagina">
+
+  <a class="volver" routerLink="/admin">&larr; Volver al panel</a>
+
+  <span class="etiqueta">Administración</span>
+  <h1 class="titulo-seccion">Tratamientos</h1>
+
+  @if (exito()) {
+    <p class="mensaje exito" role="status">{{ exito() }}</p>
+  }
+  @if (error()) {
+    <p class="mensaje" role="alert">{{ error() }}</p>
+  }
+
+  <form (ngSubmit)="guardar()" #formulario="ngForm">
+    <h2>{{ idEditando ? 'Editar tratamiento' : 'Nuevo tratamiento' }}</h2>
+
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" [(ngModel)]="nombre" required #campoNombre="ngModel">
+    @if (campoNombre.invalid && campoNombre.touched) {
+      <span class="validacion" role="alert">El nombre es obligatorio.</span>
+    }
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="3" [(ngModel)]="descripcion" required #campoDescripcion="ngModel"></textarea>
+    @if (campoDescripcion.invalid && campoDescripcion.touched) {
+      <span class="validacion" role="alert">La descripción es obligatoria.</span>
+    }
+
+    <label for="duracion">Duración (minutos)</label>
+    <input type="number" id="duracion" name="duracion" [(ngModel)]="duracion" required min="10" max="240" step="1" #campoDuracion="ngModel">
+    @if (campoDuracion.invalid && campoDuracion.touched) {
+      <span class="validacion" role="alert">Escribe una duración entera entre 10 y 240 minutos.</span>
+    }
+
+    <label class="casilla">
+      <input type="checkbox" name="activo" [(ngModel)]="activo">
+      Activo (visible para los clientes)
+    </label>
+
+    <div class="botones">
+      <button class="boton" type="submit" [disabled]="formulario.invalid || guardando()">
+        {{ guardando() ? 'Guardando...' : (idEditando ? 'Guardar cambios' : 'Crear tratamiento') }}
+      </button>
+      @if (idEditando) {
+        <button class="boton boton-secundario" type="button" (click)="limpiar()">Cancelar edición</button>
+      }
+    </div>
+  </form>
+
+  <h2>Lista de tratamientos</h2>
+
+  @if (cargando()) {
+    <p class="aviso">Cargando tratamientos...</p>
+  } @else if (tratamientos().length === 0) {
+    <p class="aviso">Todavía no hay tratamientos.</p>
+  } @else {
+    <div class="tabla-caja">
+      <table>
+        <caption class="oculto">Lista de tratamientos</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Duración</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tratamiento of tratamientos(); track tratamiento.id) {
+            <tr>
+              <th scope="row">{{ tratamiento.nombre }}</th>
+              <td>{{ tratamiento.duracionMinutos }} min</td>
+              <td>{{ tratamiento.activo ? 'Activo' : 'Inactivo' }}</td>
+              <td class="acciones">
+                <button class="boton boton-secundario" type="button" (click)="editar(tratamiento)">Editar</button>
+                <button class="boton boton-secundario" type="button" (click)="cambiarEstado(tratamiento)">
+                  {{ tratamiento.activo ? 'Desactivar' : 'Activar' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</section>

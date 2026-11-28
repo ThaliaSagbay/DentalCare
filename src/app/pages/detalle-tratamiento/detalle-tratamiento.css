@@ -1,0 +1,69 @@
+.detalle {
+  padding: 50px 0 70px;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.aviso {
+  color: var(--texto-suave);
+}
+
+.aviso-error {
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  background-color: #FBEAEA;
+  color: #8A2C2C;
+}
+
+.tarjeta {
+  max-width: 640px;
+  padding: 30px;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta h1 {
+  margin: 8px 0 12px;
+}
+
+.tarjeta h2 {
+  font-size: 20px;
+  margin: 24px 0 12px;
+}
+
+.descripcion {
+  color: var(--texto-suave);
+}
+
+dl {
+  margin-top: 20px;
+}
+
+dt {
+  font-weight: 700;
+}
+
+.especialistas {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.especialistas li {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.especialistas span {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
