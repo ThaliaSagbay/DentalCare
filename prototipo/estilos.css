@@ -109,3 +109,23 @@ button {
   border-top: 1px solid var(--borde);
   font-size: 0.9rem;
 }
+
+.resultado.error {
+  color: #8a2c2c;
+}
+
+@media (max-width: 600px) {
+  .encabezado-contenido {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-right: 16px;
+  }
+
+  .formulario {
+    max-width: 100%;
+  }
+}
