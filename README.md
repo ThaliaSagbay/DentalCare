@@ -4,14 +4,14 @@ Proyecto Integrador · Programación y Plataformas Web · Universidad Politécni
 
 DentalCare es una aplicación web para consultar tratamientos, ver los odontólogos y sus horarios disponibles, y reservar, consultar o cancelar citas. El administrador gestiona el catálogo de tratamientos, los odontólogos con sus horarios y las reservas.
 
-- **Aplicación publicada:** 
+- **Aplicación publicada:** https://dentalcare-tau-eight.vercel.app
 - **Repositorio:** https://github.com/ThaliaSagbay/DentalCare
 
 ## Integrantes
 
 | Nombre | Aportes principales |
 |---|---|
-| Thalía Sagbay | Configuración de Firebase, carga de horarios, servicios de Angular, flujo de reservas, panel de administración, reglas de seguridad de Firestore, despliegue y consulta de disponibilidad para visitantes |
+| Thalía Sagbay | Configuración de Firebase, carga de horarios, servicios de Angular, flujo de reservas, panel de administración, reglas de seguridad de Firestore, consulta de disponibilidad para visitantes, tabla de reservas del administrador y despliegue en Vercel |
 | Ariana Riofrío | Script de compatibilidad odontólogo–tratamiento, prototipo HTML/CSS/JS, vista separada del administrador, declaración de uso de IA, README, bocetos, capturas, revisión de usabilidad, pruebas de los flujos y carga de datos de prueba |
 
 ## Contexto del dominio
@@ -88,7 +88,8 @@ dentalcare-app/
 ├── prototipo/                 prototipo inicial en HTML, CSS y JavaScript
 ├── docs/                      informe, bocetos y capturas
 ├── firestore.rules            reglas de seguridad por rol y propiedad
-├── firebase.json              hosting (reescritura a index.html) y reglas
+├── firebase.json              reglas de Firestore (y hosting de Firebase, no usado en la entrega)
+├── vercel.json                redirige todas las rutas a index.html en Vercel
 ├── horarios.cjs               script para cargar los horarios de ejemplo
 ├── compatibilidad.cjs         script que asigna qué tratamientos atiende cada odontólogo
 └── DECLARACION-IA.md          declaración de uso de inteligencia artificial
@@ -132,17 +133,20 @@ Las consultas y escrituras a Firebase se hacen en los servicios de `src/app/serv
 
    > La configuración web de Firebase no es secreta: los datos los protegen las reglas de Firestore. Lo que nunca se sube es `serviceAccountKey.json`, que está en `.gitignore`.
 
-5. Cambiar el id del proyecto en `.firebaserc` y publicar las reglas y la aplicación:
+5. Cambiar el id del proyecto en `.firebaserc` y publicar las reglas de seguridad:
 
    ```bash
    npm install -g firebase-tools
    firebase login
    firebase deploy --only firestore:rules
-   npm run build
-   firebase deploy --only hosting
    ```
 
-   `firebase.json` publica la carpeta `dist/dentalcare-app/browser` y redirige todas las rutas a `index.html`, para que las rutas internas funcionen al recargar.
+6. Publicar la aplicación en **Vercel**:
+   1. Importar el repositorio de GitHub en [vercel.com](https://vercel.com) (**Add New → Project**).
+   2. Configurar **Build Command:** `npm run build` y **Output Directory:** `dist/dentalcare-app/browser`.
+   3. Agregar el dominio de Vercel en Firebase Console → **Authentication → Settings → Authorized domains**.
+
+   El archivo `vercel.json` redirige todas las rutas a `index.html`, para que las rutas internas funcionen al recargar. Cada `push` a la rama `main` vuelve a publicar la aplicación automáticamente.
 
 ### Colecciones de Firestore
 
