@@ -3,7 +3,8 @@
 }
 
 .volver {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   margin-bottom: 20px;
   color: var(--verde);
   font-weight: 700;
@@ -73,16 +74,55 @@ table {
 th, td {
   padding: 12px 14px;
   text-align: left;
+  vertical-align: middle;
   border-bottom: 1px solid var(--dorado-claro);
 }
 
+/* La hora no se parte en dos líneas */
+tbody th {
+  white-space: nowrap;
+}
+
+/* Botones de la columna Acciones: uno al lado del otro y más pequeños */
 .acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 260px;
+}
+
+.acciones .boton {
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+
+.boton-peligro {
+  background-color: #8A2C2C;
+  border-color: #8A2C2C;
+  color: var(--blanco);
+}
+
+.pregunta {
+  width: 100%;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+
+.sin-acciones {
+  color: var(--texto-suave);
 }
 
 .oculto {
   position: absolute;
   left: -9999px;
+}
+
+
+.nota-tabla {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--texto-suave);
 }

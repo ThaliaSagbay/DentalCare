@@ -15,7 +15,7 @@ export class AdminReservas {
 
   private reservasService = inject(ReservasService);
 
-  // Fecha elegida ('YYYY-MM-DD'). Por defecto, hoy en hora local.
+  
   fecha = signal(this.fechaDeHoy());
   estadoFiltro = signal('TODOS');
 
@@ -23,7 +23,7 @@ export class AdminReservas {
   exito = signal('');
   error = signal('');
 
-  // Cada vez que cambia la fecha se vuelven a pedir las reservas de ese día
+  
   reservas = toSignal(
     toObservable(this.fecha).pipe(
       tap(() => this.cargando.set(true)),
@@ -64,21 +64,28 @@ export class AdminReservas {
     }
   }
 
-  // Hora 'HH:mm' de un Timestamp
   hora(reserva: Reserva, cual: 'inicio' | 'fin'): string {
     return reserva[cual].toDate().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', hour12: false });
   }
 
-  // Solo se puede marcar atendida si ya terminó
+  
   yaTermino(reserva: Reserva): boolean {
     return reserva.fin.toDate() <= new Date();
   }
 
-  async cancelar(reserva: Reserva) {
-    if (!confirm(`¿Cancelar la reserva de ${reserva.clienteNombre}?`)) {
-      return;
-    }
+  
+  idPorCancelar = signal('');
 
+  
+  pedirCancelacion(reserva: Reserva) {
+    this.exito.set('');
+    this.error.set('');
+    this.idPorCancelar.set(reserva.id);
+  }
+
+  
+  async cancelar(reserva: Reserva) {
+    this.idPorCancelar.set('');
     this.exito.set('');
     this.error.set('');
 

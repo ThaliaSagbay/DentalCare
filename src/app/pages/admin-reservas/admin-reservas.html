@@ -23,53 +23,67 @@
   </div>
 
   @if (exito()) {
-    <p class="mensaje exito" role="status">{{ exito() }}</p>
+  <p class="mensaje exito" role="status">{{ exito() }}</p>
   }
   @if (error()) {
-    <p class="mensaje" role="alert">{{ error() }}</p>
+  <p class="mensaje" role="alert">{{ error() }}</p>
   }
 
   @if (cargando()) {
-    <p class="aviso">Cargando reservas...</p>
+  <p class="aviso">Cargando reservas...</p>
   } @else if (reservasMostradas().length === 0) {
-    <p class="aviso">No hay reservas para este día</p>
+  <p class="aviso">No hay reservas para este día</p>
   } @else {
-    <div class="tabla-caja">
-      <table>
-        <caption class="oculto">Reservas del día {{ fecha() }}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Hora</th>
-            <th scope="col">Cliente</th>
-            <th scope="col">Tratamiento</th>
-            <th scope="col">Odontólogo</th>
-            <th scope="col">Estado</th>
-            <th scope="col">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (reserva of reservasMostradas(); track reserva.id) {
-            <tr>
-              <th scope="row">{{ hora(reserva, 'inicio') }} - {{ hora(reserva, 'fin') }}</th>
-              <td>{{ reserva.clienteNombre }}</td>
-              <td>{{ reserva.tratamientoNombre }}</td>
-              <td>{{ reserva.odontologoNombre }}</td>
-              <td>{{ reserva.estado }}</td>
-              <td class="acciones">
-                @if (reserva.estado === 'CONFIRMADA') {
-                  <button class="boton boton-secundario" type="button" (click)="cancelar(reserva)">Cancelar</button>
-                  @if (yaTermino(reserva)) {
-                    <button class="boton boton-secundario" type="button" (click)="marcarAtendida(reserva)">Marcar atendida</button>
-                  }
-                } @else {
-                  -
-                }
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+      <p class="nota-tabla">Las citas confirmadas se pueden marcar como atendidas cuando termina su horario.</p>
+  <div class="tabla-caja">
+    <table>
+      <caption class="oculto">Reservas del día {{ fecha() }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Hora</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Tratamiento</th>
+          <th scope="col">Odontólogo</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (reserva of reservasMostradas(); track reserva.id) {
+        <tr>
+          <th scope="row">{{ hora(reserva, 'inicio') }} - {{ hora(reserva, 'fin') }}</th>
+          <td>{{ reserva.clienteNombre }}</td>
+          <td>{{ reserva.tratamientoNombre }}</td>
+          <td>{{ reserva.odontologoNombre }}</td>
+          <td>{{ reserva.estado }}</td>
+          <td>
+            <div class="acciones">
+              @if (reserva.estado === 'CONFIRMADA') {
+
+              @if (idPorCancelar() === reserva.id) {
+              <!-- Confirmación dentro de la misma fila -->
+              <span class="pregunta">¿Cancelar la reserva de {{ reserva.clienteNombre }}?</span>
+              <button class="boton boton-peligro" type="button" (click)="cancelar(reserva)">Sí, cancelar</button>
+              <button class="boton boton-secundario" type="button" (click)="idPorCancelar.set('')">No</button>
+
+              } @else {
+              <!-- Solo se puede marcar atendida cuando la cita ya terminó -->
+              @if (yaTermino(reserva)) {
+              <button class="boton" type="button" (click)="marcarAtendida(reserva)">Marcar atendida</button>
+              }
+              <button class="boton boton-secundario" type="button" (click)="pedirCancelacion(reserva)">Cancelar</button>
+              }
+
+              } @else {
+              <span class="sin-acciones">—</span>
+              }
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
   }
 
 </section>
