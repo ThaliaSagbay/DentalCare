@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DentalCare | Prototipo Inicial</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <span class="marca">DentalCare</span>
+      <nav aria-label="Navegación principal">
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#simulador">Pre-reserva</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="hero">
+      <h1>Tu sonrisa, en las mejores manos</h1>
+      <p>Prototipo estático inicial con HTML semántico, CSS adaptable e interacción con JavaScript.</p>
+    </section>
+
+    <section id="tratamientos" class="seccion">
+      <h2>Tratamientos disponibles</h2>
+      <div class="grid-tarjetas">
+        <article class="tarjeta">
+          <h3>Consulta odontológica</h3>
+          <p>Evaluación general de salud bucal.</p>
+          <span>30 min</span>
+        </article>
+        <article class="tarjeta">
+          <h3>Endodoncia</h3>
+          <p>Tratamiento especializado de conductos.</p>
+          <span>90 min</span>
+        </article>
+        <article class="tarjeta">
+          <h3>Control de ortodoncia</h3>
+          <p>Seguimiento y ajuste dental.</p>
+          <span>45 min</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="simulador" class="seccion">
+      <h2>Simulador rápido de cita</h2>
+      <form id="form-prototipo" class="formulario">
+        <label for="paciente">Nombre del paciente</label>
+        <input type="text" id="paciente" name="paciente" placeholder="Ej. Camila Pérez" required>
+
+        <label for="tratamiento">Tratamiento</label>
+        <select id="tratamiento" name="tratamiento">
+          <option value="Consulta odontológica (30 min)" data-duracion="30">Consulta odontológica (30 min)</option>
+          <option value="Endodoncia (90 min)" data-duracion="90">Endodoncia (90 min)</option>
+          <option value="Control de ortodoncia (45 min)" data-duracion="45">Control de ortodoncia (45 min)</option>
+        </select>
+
+        <label for="fecha">Fecha preferida</label>
+        <input type="date" id="fecha" name="fecha" required>
+
+        <button type="submit" class="boton">Simular reserva</button>
+      </form>
+      <p id="resultado-prototipo" class="resultado" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>DentalCare — Prototipo Fase I (HTML5, CSS3 y JavaScript)</p>
+  </footer>
+
+  <script src="prototipo.js"></script>
+</body>
+</html>

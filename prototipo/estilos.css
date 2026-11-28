@@ -1,0 +1,111 @@
+:root {
+  --fondo: #f7f4ee;
+  --tarjeta: #ffffff;
+  --verde: #1f3b2c;
+  --texto: #1e2421;
+  --borde: #d8d0c5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.encabezado {
+  background-color: var(--verde);
+  color: #ffffff;
+  padding: 16px 0;
+}
+
+.encabezado-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 16px;
+}
+
+.hero {
+  padding: 40px 0 24px;
+}
+
+.seccion {
+  margin-bottom: 36px;
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.tarjeta {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.formulario {
+  display: grid;
+  gap: 12px;
+  max-width: 460px;
+  background-color: var(--tarjeta);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+}
+
+input,
+select,
+button {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  font-size: 1rem;
+}
+
+.boton {
+  background-color: var(--verde);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.resultado {
+  margin-top: 14px;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.pie {
+  text-align: center;
+  padding: 24px 16px;
+  border-top: 1px solid var(--borde);
+  font-size: 0.9rem;
+}
