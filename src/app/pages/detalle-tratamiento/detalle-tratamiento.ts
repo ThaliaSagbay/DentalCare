@@ -5,6 +5,7 @@ import { catchError, of, switchMap, tap } from 'rxjs';
 import { TratamientosService } from '../../services/tratamientos';
 import { OdontologosService } from '../../services/odontologos';
 import { ReservasService } from '../../services/reservas';
+import { AuthService } from '../../services/auth';
 
 @Component({
   imports: [RouterLink],
@@ -19,10 +20,14 @@ export class DetalleTratamiento {
   private odontologosService = inject(OdontologosService);
   private reservasService = inject(ReservasService);
 
+  private authService = inject(AuthService);
+
+  esAdministrador = computed(() => this.authService.perfil()?.rol === 'administrador');
+
+
   cargando = signal(true);
 
-  // Tratamiento que corresponde al id de la ruta (/tratamientos/:id).
-  // Si no existe, queda en undefined.
+  
   tratamiento = toSignal(
     this.ruta.paramMap.pipe(
       switchMap(parametros =>
@@ -43,7 +48,7 @@ export class DetalleTratamiento {
     { initialValue: [] }
   );
 
-  // Odontólogos que atienden este tratamiento (misma regla que al reservar)
+  
   especialistas = computed(() => {
     const tratamiento = this.tratamiento();
     if (!tratamiento) {

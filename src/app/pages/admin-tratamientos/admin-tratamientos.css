@@ -3,7 +3,8 @@
 }
 
 .volver {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   margin-bottom: 20px;
   color: var(--verde);
   font-weight: 700;

@@ -3,43 +3,47 @@
   <a class="volver" routerLink="/tratamientos">&larr; Volver al catálogo</a>
 
   @if (cargando()) {
-    <p class="aviso">Cargando tratamiento...</p>
+  <p class="aviso">Cargando tratamiento...</p>
 
   } @else if (!tratamiento() || !tratamiento()!.activo) {
-    <p class="aviso aviso-error" role="alert">
-      Este tratamiento no existe o ya no está disponible.
-    </p>
+  <p class="aviso aviso-error" role="alert">
+    Este tratamiento no existe o ya no está disponible.
+  </p>
 
   } @else {
-    @let t = tratamiento()!;
+  @let t = tratamiento()!;
 
-    <article class="tarjeta">
-      <span class="etiqueta">Tratamiento</span>
-      <h1>{{ t.nombre }}</h1>
-      <p class="descripcion">{{ t.descripcion }}</p>
+  <article class="tarjeta">
+    <span class="etiqueta">Tratamiento</span>
+    <h1>{{ t.nombre }}</h1>
+    <p class="descripcion">{{ t.descripcion }}</p>
 
-      <dl>
-        <dt>Duración de la cita</dt>
-        <dd>{{ t.duracionMinutos }} minutos</dd>
-      </dl>
+    <dl>
+      <dt>Duración de la cita</dt>
+      <dd>{{ t.duracionMinutos }} minutos</dd>
+    </dl>
 
-      <h2>Especialistas que lo atienden</h2>
-      @if (especialistas().length === 0) {
-        <p class="aviso">Por ahora no hay especialistas disponibles para este tratamiento.</p>
-      } @else {
-        <ul class="especialistas">
-          @for (odontologo of especialistas(); track odontologo.id) {
-            <li>
-              <strong>{{ odontologo.nombre }}</strong>
-              <span>{{ odontologo.especialidad }}</span>
-            </li>
-          }
-        </ul>
+    <h2>Especialistas que lo atienden</h2>
+    @if (especialistas().length === 0) {
+    <p class="aviso">Por ahora no hay especialistas disponibles para este tratamiento.</p>
+    } @else {
+    <ul class="especialistas">
+      @for (odontologo of especialistas(); track odontologo.id) {
+      <li>
+        <strong>{{ odontologo.nombre }}</strong>
+        <span>{{ odontologo.especialidad }}</span>
+      </li>
       }
+    </ul>
+    }
 
-      <!-- Si no hay sesión, el authGuard de /reservar lo lleva a iniciar sesión -->
-      <a class="boton" routerLink="/reservar" [queryParams]="{ tratamiento: t.id }">Reservar una cita</a>
-    </article>
+    
+    @if (esAdministrador()) {
+    <a class="boton" routerLink="/admin/tratamientos">Gestionar tratamientos</a>
+    } @else {
+    <a class="boton" routerLink="/reservar" [queryParams]="{ tratamiento: t.id }">Reservar una cita</a>
+    }
+  </article>
   }
 
 </section>
