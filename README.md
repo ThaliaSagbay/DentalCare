@@ -8,10 +8,13 @@ Aplicación web para consultar tratamientos, ver la disponibilidad de los odont�
 
 ## Integrantes
 
-| Nombre | Rol en el equipo |
+## Integrantes
+
+| Nombre | Aportes principales |
 |---|---|
-| _(completar)_ | _(completar)_ |
-| _(completar)_ | _(completar)_ |
+| Thalía Sagbay | Configuración de Firebase, carga de horarios, servicios de Angular, flujo de reservas, panel de administración, reglas de seguridad de Firestore |
+| Ariana Riofrío | Script de compatibilidad odontólogo–tratamiento, prototipo HTML/CSS/JS, vista separada del administrador, declaración de uso de IA, README, pruebas de los flujos, carga de datos de prueba | flujo  de la aplicación |
+
 
 ## Contexto del dominio
 
@@ -35,7 +38,6 @@ Flujo principal: ver tratamientos → elegir tratamiento y odontólogo → elegi
 | @angular/fire | 22.0.0-rc.1 |
 | Firebase (SDK web) | 12.18 |
 | Firebase CLI (firebase-tools) | 15.37.0 |
-| Vitest | 5.0 |
 
 ## Instalación y ejecución
 
@@ -43,7 +45,6 @@ Flujo principal: ver tratamientos → elegir tratamiento y odontólogo → elegi
 npm install          # instala dependencias
 npm start            # servidor de desarrollo en http://localhost:4200
 npm run build        # compila en dist/dentalcare-app/browser
-npm test             # pruebas con Vitest
 ```
 
 ## Estructura del proyecto
@@ -53,7 +54,7 @@ src/app/
 ├── app.config.ts        # providers: router, Firebase App, Auth y Firestore
 ├── app.routes.ts        # rutas (lazy) y guards
 ├── components/          # menu (encabezado/navegación) y pie
-├── guards/              # auth-guard (sesión) y admin-guard (rol administrador)
+├── guards/              # auth-guard (sesión), admin-guard (solo administrador) y cliente-guard (solo cliente)
 ├── services/            # ÚNICO lugar donde se usa Firebase
 │   ├── auth.ts          # registro, login, logout, perfil y rol
 │   ├── tratamientos.ts  # catálogo de tratamientos
@@ -69,6 +70,9 @@ src/app/
 firestore.rules          # reglas de seguridad por rol y propiedad
 firebase.json            # hosting (rewrite a index.html) y reglas
 horarios.cjs             # script para cargar horarios de ejemplo
+compatibilidad.cjs       # script que asigna qué tratamientos atiende cada odontólogo
+prototipo/               # prototipo inicial en HTML, CSS y JavaScript
+DECLARACION-IA.md        # declaración de uso de inteligencia artificial
 ```
 
 Los componentes **nunca** llaman a Firebase directamente: siempre pasan por un servicio de `src/app/services`. Así en la Fase II solo habrá que cambiar los servicios para usar la API de Spring Boot.
@@ -79,7 +83,7 @@ Los componentes **nunca** llaman a Firebase directamente: siempre pasan por un s
 |---|---|
 | `/`, `/tratamientos`, `/tratamientos/:id` | Público |
 | `/registro`, `/acceso` | Público |
-| `/reservar`, `/mis-reservas`, `/mis-reservas/:id` | Usuario con sesión |
+| `/reservar`, `/mis-reservas`, `/mis-reservas/:id` | Cliente con sesión (el administrador es enviado a su panel) |
 | `/admin`, `/admin/tratamientos`, `/admin/odontologos`, `/admin/reservas` | Solo administrador |
 
 ## Configuración de Firebase
@@ -126,7 +130,9 @@ Los componentes **nunca** llaman a Firebase directamente: siempre pasan por un s
 
 ### Datos de ejemplo
 
-Los horarios de ejemplo se cargan con `node horarios.cjs`. Este script usa `firebase-admin` y necesita una clave de cuenta de servicio en `serviceAccountKey.json` (Configuración del proyecto → Cuentas de servicio → Generar clave). **Ese archivo no se sube al repositorio.** Todos los datos son ficticios.
+Los horarios de ejemplo se cargan con `node horarios.cjs` y la compatibilidad entre odontólogos y tratamientos con `node compatibilidad.cjs`. Estos scripts usan `firebase-admin` y necesitan una clave de cuenta de servicio en `serviceAccountKey.json` (Configuración del proyecto → Cuentas de servicio → Generar clave). **Ese archivo no se sube al repositorio.** Todos los datos son ficticios.
+
+**Cuentas de prueba:** las credenciales del cliente y del administrador de prueba se comparten con el docente por el canal privado de la actividad en AVAC, nunca en este repositorio.
 
 ## Procedimiento para asignar el rol administrador
 
@@ -135,7 +141,7 @@ El registro público **siempre** crea usuarios con `rol: 'cliente'`, y las regla
 1. El usuario se registra normalmente en `/registro`.
 2. En Firebase Console → **Authentication → Users**, copiar su **UID**.
 3. En **Firestore Database → usuarios → {UID}**, editar el campo `rol` y escribir exactamente `administrador` (minúsculas, sin tilde).
-4. El usuario cierra sesión y vuelve a entrar; aparece el enlace "Administración" en el menú.
+4. El usuario cierra sesión y vuelve a entrar: es enviado directamente al panel de administración y en el menú aparece el enlace "Administración".
 
 La consola de Firebase no pasa por las reglas de seguridad, por eso solo quien tenga acceso al proyecto puede hacer este cambio.
 
@@ -167,9 +173,12 @@ El negocio trabaja en **America/Guayaquil (UTC-5)**. Las fechas se construyen en
 
 ## Prototipo y evolución a Angular
 
-El prototipo inicial en HTML/CSS/JS está en la carpeta `prototipo/`. _(Describir aquí qué se conservó del prototipo y qué cambió al pasar a Angular.)_
+El prototipo inicial está en la carpeta `prototipo/` y se abre con doble clic en `prototipo/index.html`. Tiene una página con estructura semántica (header, nav, main, section, article y footer), estilos adaptables con grid y media queries, y un simulador de cita que valida con JavaScript el nombre del paciente y que la fecha no sea anterior a hoy, mostrando el resultado sin recargar la página.
+
+En Angular conservamos esa idea y la llevamos más lejos: el catálogo de tratamientos se lee desde Firestore, el simulador se convirtió en el formulario real de reserva con odontólogos compatibles y horas disponibles, y la interfaz se separó en componentes reutilizables (menú, pie y una página por pantalla), cada uno con su propia ruta.
 
 ## Documentación adicional
 
 - Declaración de uso de IA: [`DECLARACION-IA.md`](DECLARACION-IA.md)
-- Diseño, evidencias y revisión de usabilidad: _(agregar enlaces)_
+- Informe final de la Fase I
+- Bocetos, capturas y revisión de usabilidad (Documento externo)
