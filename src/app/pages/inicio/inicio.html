@@ -1,4 +1,19 @@
-@if (authService.usuarioActual()) {
+@if (esAdministrador()) {
+
+  <!-- ===================== VISTA DEL ADMINISTRADOR ===================== -->
+  <section class="portada portada-cliente">
+    <div class="contenedor">
+      <span class="etiqueta">Administración</span>
+      <h1>Hola{{ authService.perfil()?.nombre ? ', ' + authService.perfil()?.nombre : '' }}</h1>
+      <p class="texto-portada">Desde el panel gestionas los tratamientos, los odontólogos con sus horarios y las reservas.</p>
+      <div class="acciones">
+        <a class="boton" routerLink="/admin">Ir al panel</a>
+        <a class="boton boton-secundario" routerLink="/admin/reservas">Ver reservas</a>
+      </div>
+    </div>
+  </section>
+
+} @else if (authService.usuarioActual()) {
 
   <section class="portada portada-cliente">
     <div class="contenedor">

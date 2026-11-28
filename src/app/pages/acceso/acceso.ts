@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../services/auth';
 
 @Component({
@@ -14,12 +15,9 @@ export class Acceso {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  // Datos que escribe el usuario en el formulario
   email = '';
   password = '';
 
-  // Mensaje de error y estado del botón.
-  // Son "signals": cuando cambian, Angular actualiza la pantalla.
   mensaje = signal('');
   cargando = signal(false);
 
@@ -31,8 +29,13 @@ export class Acceso {
     try {
       await this.authService.iniciarSesion(this.email, this.password);
 
-      // Si todo sale bien, vamos a la página de inicio
-      await this.router.navigate(['/']);
+      const perfil = await firstValueFrom(this.authService.perfil$).catch(() => null);
+
+      if (perfil?.rol === 'administrador') {
+        await this.router.navigate(['/admin']);   // el administrador va a su panel
+      } else {
+        await this.router.navigate(['/']);        // el cliente va al inicio
+      }
 
     } catch (error: any) {
       console.error(error);

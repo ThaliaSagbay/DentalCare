@@ -11,6 +11,13 @@ export const adminGuard: CanActivateFn = () => {
 
   return authService.perfil$.pipe(
     take(1),
-    map(perfil => perfil?.rol === 'administrador' ? true : router.createUrlTree(['/']))
+    map(perfil => {
+      if (perfil?.rol === 'administrador') {
+        return true;
+      }
+      // Mensaje en la consola (F12) para saber por qué no se dejó entrar
+      console.warn('Acceso al panel denegado. Rol encontrado:', perfil?.rol);
+      return router.createUrlTree(['/']);
+    })
   );
 };

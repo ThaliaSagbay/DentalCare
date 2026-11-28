@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../services/auth';
@@ -14,6 +14,8 @@ import { OdontologosService } from '../../services/odontologos';
 export class Inicio {
 
   authService = inject(AuthService);
+  
+  esAdministrador = computed(() => this.authService.perfil()?.rol === 'administrador');
   private tratamientosService = inject(TratamientosService);
   private odontologosService = inject(OdontologosService);
 
