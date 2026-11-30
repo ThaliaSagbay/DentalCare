@@ -24,6 +24,9 @@ Usamos la IA como apoyo para entender conceptos de Angular y Firebase, encontrar
 | Servicios de Firestore | Ejemplos para leer tratamientos y odontólogos desde servicios, como pide la guía |
 | Sesión y roles | Guards (`authGuard`, `adminGuard`, `clienteGuard`), cierre de sesión y vista separada para el administrador |
 | Compatibilidad odontólogo–tratamiento | Script `compatibilidad.cjs` para guardar qué tratamientos atiende cada odontólogo |
+| Prototipo | Revisión de nuestro prototipo y sugerencias (validar fechas pasadas, media query, mensajes de error) |
+| Disponibilidad para visitantes | Permitir al visitante consultar horarios sin iniciar sesión, como pide la guía |
+| Panel de administración y cancelación | Confirmación de cancelación dentro de la página, orden de la tabla de reservas y botón "Gestionar tratamientos" para el administrador |
 
 ## Verificaciones realizadas
 
