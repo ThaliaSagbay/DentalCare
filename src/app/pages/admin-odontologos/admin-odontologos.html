@@ -1,9 +1,38 @@
+<div class="admin-layout">
+
+  <!-- Menú lateral del administrador (solo enlaces a rutas que ya existen) -->
+  <aside class="admin-sidebar" aria-label="Menú de administración">
+    <span class="admin-sidebar-titulo">Administración</span>
+    <a routerLink="/admin">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      Inicio del panel
+    </a>
+    <a routerLink="/admin/tratamientos">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5c-1.6-1.5-4.4-2-6-.4-1.9 1.9-1.3 5.4-.3 8 .7 1.8 1 3.9 1.3 5.8.3 1.9 1.9 2.2 2.4.5.5-1.6.8-3.8 2.6-3.8s2.1 2.2 2.6 3.8c.5 1.7 2.1 1.4 2.4-.5.3-1.9.6-4 1.3-5.8 1-2.6 1.6-6.1-.3-8-1.6-1.6-4.4-1.1-6 .4z"/></svg>
+      Tratamientos
+    </a>
+    <a routerLink="/admin/odontologos" class="activo" aria-current="page">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      Odontólogos
+    </a>
+    <a routerLink="/admin/reservas">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      Reservas
+    </a>
+  </aside>
+
+  <div class="admin-contenido">
+
+<section class="cabecera cabecera-admin">
+  <div class="contenedor">
+    <a class="volver" routerLink="/admin">&larr; Volver al panel</a>
+    <span class="etiqueta">Administración</span>
+    <h1 class="titulo-seccion">Odontólogos y horarios</h1>
+    <p class="subtitulo-seccion">Gestiona el equipo de especialistas, los tratamientos que atienden y sus franjas de atención.</p>
+  </div>
+</section>
+
 <section class="contenedor pagina">
-
-  <a class="volver" routerLink="/admin">&larr; Volver al panel</a>
-
-  <span class="etiqueta">Administración</span>
-  <h1 class="titulo-seccion">Odontólogos y horarios</h1>
 
   @if (exito()) {
     <p class="mensaje exito" role="status">{{ exito() }}</p>
@@ -12,6 +41,8 @@
     <p class="mensaje" role="alert">{{ error() }}</p>
   }
 
+  <div class="admin-grid">
+  <div class="admin-form">
   <form (ngSubmit)="guardar()" #formulario="ngForm">
     <h2>{{ idEditando ? 'Editar odontólogo' : 'Nuevo odontólogo' }}</h2>
 
@@ -56,6 +87,9 @@
       }
     </div>
   </form>
+  </div>
+
+  <div class="admin-lista">
 
   <h2>Lista de odontólogos</h2>
 
@@ -90,13 +124,17 @@
                   Todos
                 }
               </td>
-              <td>{{ odontologo.activo !== false ? 'Activo' : 'Inactivo' }}</td>
+              <td><span class="estado-chip" [class.inactivo]="odontologo.activo === false">{{ odontologo.activo !== false ? 'Activo' : 'Inactivo' }}</span></td>
               <td class="acciones">
-                <button class="boton boton-secundario" type="button" (click)="editar(odontologo)">Editar</button>
-                <button class="boton boton-secundario" type="button" (click)="cambiarEstado(odontologo)">
-                  {{ odontologo.activo !== false ? 'Desactivar' : 'Activar' }}
+                <button class="icono-accion" type="button" (click)="editar(odontologo)" title="Editar" [attr.aria-label]="'Editar a ' + odontologo.nombre">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
                 </button>
-                <button class="boton boton-secundario" type="button" (click)="verHorarios(odontologo)">Ver horarios</button>
+                <button class="icono-accion" type="button" (click)="cambiarEstado(odontologo)" [title]="(odontologo.activo !== false ? 'Desactivar a ' : 'Activar a ') + odontologo.nombre" [attr.aria-label]="(odontologo.activo !== false ? 'Desactivar a ' : 'Activar a ') + odontologo.nombre">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/></svg>
+                </button>
+                <button class="icono-accion" type="button" (click)="verHorarios(odontologo)" title="Ver horarios" [attr.aria-label]="'Ver horarios de ' + odontologo.nombre">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </button>
               </td>
             </tr>
           }
@@ -139,12 +177,14 @@
                 <th scope="row">{{ horario.diaSemana === 'Miercoles' ? 'Miércoles' : horario.diaSemana }}</th>
                 <td>{{ horario.horaInicio }}</td>
                 <td>{{ horario.horaFin }}</td>
-                <td>{{ horario.activo !== false ? 'Activa' : 'Inactiva' }}</td>
+                <td><span class="estado-chip" [class.inactivo]="horario.activo === false">{{ horario.activo !== false ? 'Activa' : 'Inactiva' }}</span></td>
                 <td class="acciones">
-                  <button class="boton boton-secundario" type="button" (click)="editarHorario(horario)">Editar</button>
-                  <button class="boton boton-secundario" type="button" (click)="cambiarEstadoHorario(horario)">
-                    {{ horario.activo !== false ? 'Desactivar' : 'Activar' }}
-                  </button>
+                  <button class="icono-accion" type="button" (click)="editarHorario(horario)" title="Editar franja" [attr.aria-label]="'Editar franja'">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+                </button>
+                  <button class="icono-accion" type="button" (click)="cambiarEstadoHorario(horario)" [title]="horario.activo !== false ? 'Desactivar franja' : 'Activar franja'" [attr.aria-label]="horario.activo !== false ? 'Desactivar franja' : 'Activar franja'">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/></svg>
+                </button>
                 </td>
               </tr>
             }
@@ -185,4 +225,10 @@
     </form>
   }
 
+  </div>
+  </div>
+
 </section>
+
+  </div>
+</div>

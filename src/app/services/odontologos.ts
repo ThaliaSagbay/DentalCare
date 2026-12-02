@@ -6,7 +6,7 @@ import {
   collectionData
 } from '@angular/fire/firestore';
 
-// Forma que tiene cada odontólogo guardado en Firestore
+
 export interface Odontologo {
   id: string;
   nombre: string;
@@ -21,7 +21,7 @@ export class OdontologosService {
 
   private firestore = inject(Firestore);
 
-  // Devuelve los odontólogos que no están desactivados
+  
   obtenerOdontologosActivos(): Observable<Odontologo[]> {
     const referencia = collection(this.firestore, 'odontologos');
 

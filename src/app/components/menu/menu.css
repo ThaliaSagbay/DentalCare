@@ -2,90 +2,125 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: rgba(250, 248, 243, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--crema-oscuro);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde);
 }
 
 .barra {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 0;
+  min-height: 72px;
+  padding: 10px 0;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
-  color: var(--verde);
 }
 
 .logo-icono {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background-color: var(--verde);
-  color: var(--dorado-claro);
-  font-size: 18px;
+  color: var(--primario);
 }
 
 .logo-nombre {
   display: block;
   font-family: var(--fuente-titulos);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--azul);
+}
+
+.logo-care {
+  color: var(--primario);
 }
 
 .logo-lema {
   display: block;
   font-size: 10px;
-  letter-spacing: 2.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--dorado);
+  color: var(--texto-suave);
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 4px;
 }
 
-nav a {
+nav a:not(.boton) {
   position: relative;
+  padding: 9px 14px;
   text-decoration: none;
-  color: var(--verde-medio);
+  color: var(--texto);
   font-weight: 600;
   font-size: 15px;
+  transition: color 0.2s;
 }
 
-nav a:not(.boton)::after {
+nav a:not(.boton):not(.nav-borde)::after {
   content: '';
   position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 0;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
   height: 2px;
-  background-color: var(--dorado);
-  transition: width 0.25s;
+  border-radius: 2px;
+  background-color: var(--primario);
+  transform: scaleX(0);
+  transition: transform 0.25s;
 }
 
-nav a:not(.boton):hover::after,
-nav a.activo:not(.boton)::after {
-  width: 100%;
+nav a:not(.boton):hover {
+  color: var(--primario);
 }
 
-nav a.activo {
-  color: var(--verde);
+nav a.activo:not(.boton) {
+  color: var(--primario);
+}
+
+nav a.activo:not(.boton):not(.nav-borde)::after,
+nav a:not(.boton):not(.nav-borde):hover::after {
+  transform: scaleX(1);
+}
+
+/* "Iniciar sesión" con borde */
+nav a.nav-borde {
+  margin-left: 12px;
+  padding: 9px 20px;
+  border: 1.5px solid var(--celeste-medio);
+  border-radius: 999px;
+  color: var(--azul);
+}
+
+nav a.nav-borde:hover,
+nav a.nav-borde.activo {
+  border-color: var(--primario);
+  color: var(--primario);
 }
 
 .boton-nav {
+  margin-left: 8px;
   padding: 10px 22px;
-  color: var(--crema);
+}
+
+nav a.boton-nav,
+nav a.boton-nav.activo {
+  color: var(--blanco);
+}
+
+button.boton-nav {
+  font-family: inherit;
+  font-size: 15px;
 }
 
 /* Botón de hamburguesa: solo se ve en celular */
@@ -93,19 +128,21 @@ nav a.activo {
   display: none;
   flex-direction: column;
   gap: 5px;
-  padding: 8px;
+  padding: 10px;
   background: none;
-  border: none;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
   cursor: pointer;
 }
 
 .boton-menu span {
-  width: 24px;
+  width: 22px;
   height: 2px;
-  background-color: var(--verde);
+  border-radius: 2px;
+  background-color: var(--azul);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .boton-menu {
     display: flex;
   }
@@ -117,25 +154,21 @@ nav a.activo {
     left: 0;
     right: 0;
     flex-direction: column;
-    gap: 18px;
-    padding: 24px;
-    background-color: var(--crema);
+    align-items: stretch;
+    gap: 4px;
+    padding: 16px 5%;
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--borde);
     box-shadow: var(--sombra);
   }
 
   nav.abierto {
     display: flex;
   }
-}
 
-/* El botón "Registrarse" siempre con letras claras */
-nav a.boton-nav,
-nav a.boton-nav.activo {
-  color: var(--crema);
-}
-
-
-button.boton-nav {
-  font-family: inherit;
-  font-size: 15px;
+  nav a.nav-borde,
+  .boton-nav {
+    margin: 8px 0 0;
+    text-align: center;
+  }
 }

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
 
 @Component({
@@ -13,6 +13,7 @@ export class Registro {
 
   private authService = inject(AuthService);
   private router = inject(Router);
+  private ruta = inject(ActivatedRoute);
 
   // Datos que escribe el usuario en el formulario
   nombre = '';
@@ -49,7 +50,9 @@ export class Registro {
 
       this.mensaje.set('¡Registro exitoso!');
 
-      await this.router.navigate(['/acceso']);
+      // Firebase deja la sesión iniciada al crear la cuenta, así que no hace
+      // falta volver a iniciar sesión: regresa a donde estaba o al inicio.
+      await this.router.navigateByUrl(this.destino());
 
     } catch (error: any) {
       console.error(error);
@@ -67,5 +70,31 @@ export class Registro {
     } finally {
       this.cargando.set(false);
     }
+  }
+
+  // Página a la que hay que volver después de entrar (por ejemplo, /reservar).
+  // Solo se aceptan rutas internas que empiezan con "/".
+  private volver(): string {
+    const destino = this.ruta.snapshot.queryParamMap.get('volver') ?? '';
+    return destino.startsWith('/') && !destino.startsWith('//') ? destino : '';
+  }
+
+  // A dónde ir después de entrar:
+  // 1. a la página indicada en la dirección (?volver=...), o
+  // 2. a Reservar, si el visitante dejó una cita a medio elegir, o
+  // 3. al inicio.
+  private destino(): string {
+    if (this.volver()) {
+      return this.volver();
+    }
+    try {
+      // La página Reservar guarda aquí lo que el visitante eligió (ver reservar.ts)
+      if (sessionStorage.getItem('dentalcare-cita-pendiente')) {
+        return '/reservar';
+      }
+    } catch {
+      // Si el navegador no permite leer, se va al inicio
+    }
+    return '/';
   }
 }

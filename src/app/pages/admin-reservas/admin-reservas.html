@@ -1,9 +1,38 @@
+<div class="admin-layout">
+
+  <!-- Menú lateral del administrador (solo enlaces a rutas que ya existen) -->
+  <aside class="admin-sidebar" aria-label="Menú de administración">
+    <span class="admin-sidebar-titulo">Administración</span>
+    <a routerLink="/admin">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      Inicio del panel
+    </a>
+    <a routerLink="/admin/tratamientos">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5c-1.6-1.5-4.4-2-6-.4-1.9 1.9-1.3 5.4-.3 8 .7 1.8 1 3.9 1.3 5.8.3 1.9 1.9 2.2 2.4.5.5-1.6.8-3.8 2.6-3.8s2.1 2.2 2.6 3.8c.5 1.7 2.1 1.4 2.4-.5.3-1.9.6-4 1.3-5.8 1-2.6 1.6-6.1-.3-8-1.6-1.6-4.4-1.1-6 .4z"/></svg>
+      Tratamientos
+    </a>
+    <a routerLink="/admin/odontologos">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      Odontólogos
+    </a>
+    <a routerLink="/admin/reservas" class="activo" aria-current="page">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      Reservas
+    </a>
+  </aside>
+
+  <div class="admin-contenido">
+
+<section class="cabecera cabecera-admin">
+  <div class="contenedor">
+    <a class="volver" routerLink="/admin">&larr; Volver al panel</a>
+    <span class="etiqueta">Administración</span>
+    <h1 class="titulo-seccion">Reservas</h1>
+    <p class="subtitulo-seccion">Consulta las citas por fecha y estado, cancélalas o márcalas como atendidas.</p>
+  </div>
+</section>
+
 <section class="contenedor pagina">
-
-  <a class="volver" routerLink="/admin">&larr; Volver al panel</a>
-
-  <span class="etiqueta">Administración</span>
-  <h1 class="titulo-seccion">Reservas</h1>
 
   <div class="filtros">
     <div>
@@ -55,7 +84,7 @@
           <td>{{ reserva.clienteNombre }}</td>
           <td>{{ reserva.tratamientoNombre }}</td>
           <td>{{ reserva.odontologoNombre }}</td>
-          <td>{{ reserva.estado }}</td>
+          <td><span [class]="'estado estado-' + reserva.estado.toLowerCase()">{{ reserva.estado }}</span></td>
           <td>
             <div class="acciones">
               @if (reserva.estado === 'CONFIRMADA') {
@@ -87,3 +116,6 @@
   }
 
 </section>
+
+  </div>
+</div>

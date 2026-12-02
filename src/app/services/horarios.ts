@@ -8,18 +8,17 @@ import {
   where
 } from '@angular/fire/firestore';
 
-// Forma que tiene cada franja de atención guardada en la colección "horarios"
+
 export interface Horario {
   id: string;
   odontologoId: string;
-  diaSemana: string;   // 'Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes'
-  horaInicio: string;  // formato 'HH:mm', ej: '09:00'
+  diaSemana: string;   
+  horaInicio: string;  
   horaFin: string;     // formato 'HH:mm', ej: '13:00'
   activo: boolean;
 }
 
-// Nombres de los días tal como están guardados en Firestore (sin tildes).
-// La posición coincide con Date.getDay(): 0 = Domingo, 1 = Lunes, ...
+
 export const DIAS_SEMANA = ['Domingo', 'Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado'];
 
 @Injectable({
@@ -29,7 +28,7 @@ export class HorariosService {
 
   private firestore = inject(Firestore);
 
-  // Devuelve las franjas activas de un odontólogo
+  
   obtenerHorariosDeOdontologo(odontologoId: string): Observable<Horario[]> {
     const referencia = collection(this.firestore, 'horarios');
     const consulta = query(referencia, where('odontologoId', '==', odontologoId));
@@ -39,7 +38,7 @@ export class HorariosService {
     );
   }
 
-  // Devuelve el nombre del día de una fecha. Ej: un lunes -> 'Lunes'
+  
   nombreDia(fecha: Date): string {
     return DIAS_SEMANA[fecha.getDay()];
   }

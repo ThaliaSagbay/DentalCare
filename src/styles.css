@@ -1,21 +1,53 @@
-/* ===== Colores y medidas de DentalCare ===== */
+/* =========================================================
+   DentalCare · Estilos globales
+   Paleta clínica: blanco, celeste y turquesa.
+   Este archivo solo cambia la apariencia; no afecta la lógica.
+   ========================================================= */
 :root {
-  --crema: #FAF8F3;
-  --crema-oscuro: #F1ECE2;
-  --verde: #263F38;
-  --verde-medio: #52645A;
-  --dorado: #B69A7C;
-  --dorado-claro: #E9DDCF;
+  /* Paleta: blanco, celeste y turquesa clínico */
+  --azul: #0B2E4F;            /* títulos (azul marino) */
+  --azul-medio: #1D4A70;
+  --primario: #0F7C88;        /* turquesa de botones y acentos */
+  --primario-oscuro: #0B6570;
+  --cielo: #36B3C2;           /* turquesa claro */
+  --turquesa: #36B3C2;
+  --turquesa-oscuro: #0F7C88;
+  --celeste: #EAF6F8;
+  --celeste-medio: #CBE9EE;
+  --gris-fondo: #F4F8FB;
+  --borde: #E1ECF1;
   --blanco: #FFFFFF;
-  --texto-suave: #6B7A72;
-  --sombra: 0 10px 30px rgba(38, 63, 56, 0.08);
+  --texto: #1B3A52;
+  --texto-suave: #5A6F80;
+  --rojo: #B3261E;
+  --rojo-claro: #FDECEA;
+  --verde-ok: #1E7A4C;
+  --verde-ok-claro: #E7F6EE;
+  --marino: #0E2A47;          /* barra lateral del administrador */
+
+  /* Efecto vidrio */
+  --vidrio: rgba(255, 255, 255, 0.78);
+  --vidrio-borde: rgba(255, 255, 255, 0.8);
+
+  --sombra: 0 8px 28px rgba(15, 124, 136, 0.08);
+  --sombra-fuerte: 0 18px 44px rgba(11, 46, 79, 0.12);
   --radio: 18px;
-  --fuente-titulos: 'Playfair Display', Georgia, serif;
-  --fuente-texto: 'Nunito Sans', Arial, sans-serif;
+  --fuente-titulos: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  --fuente-texto: 'Inter', 'Segoe UI', Arial, sans-serif;
+
+  /* Nombres anteriores, apuntando a la nueva paleta (por compatibilidad) */
+  --crema: var(--gris-fondo);
+  --crema-oscuro: var(--celeste);
+  --verde: var(--azul);
+  --verde-medio: var(--azul-medio);
+  --dorado: var(--primario);
+  --dorado-claro: var(--borde);
 }
 
 /* ===== Reinicio básico ===== */
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -27,81 +59,724 @@ html {
 
 body {
   font-family: var(--fuente-texto);
-  background-color: var(--crema);
-  color: var(--verde);
+  background-color: var(--gris-fondo);
+  color: var(--texto);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
   font-family: var(--fuente-titulos);
   line-height: 1.2;
+  color: var(--azul);
+  letter-spacing: -0.01em;
 }
 
 img {
   max-width: 100%;
+  display: block;
 }
 
 /* ===== Contenedor centrado ===== */
 .contenedor {
   width: 90%;
-  max-width: 1150px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
-/* ===== Botones reutilizables ===== */
+/* ===== Botones ===== */
 .boton {
-  display: inline-block;
-  padding: 14px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
   border-radius: 999px;
-  border: 2px solid var(--verde);
-  background-color: var(--verde);
-  color: var(--crema);
-  font-weight: 700;
+  border: 2px solid var(--primario);
+  background-color: var(--primario);
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s, background-color 0.2s;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .boton:hover {
-  transform: translateY(-2px);
-  background-color: var(--verde-medio);
+  transform: translateY(-1px);
+  background-color: var(--primario-oscuro);
+  border-color: var(--primario-oscuro);
+  box-shadow: 0 10px 24px rgba(15, 124, 136, 0.28);
 }
 
 .boton-secundario {
-  background-color: transparent;
-  color: var(--verde);
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: var(--celeste-medio);
+  color: var(--primario);
 }
 
 .boton-secundario:hover {
-  background-color: var(--verde);
-  color: var(--crema);
+  background-color: var(--celeste);
+  border-color: var(--cielo);
+  color: var(--primario-oscuro);
+  box-shadow: none;
+}
+
+/* ===== Efecto vidrio (transparente con desenfoque) ===== */
+.vidrio {
+  background-color: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: var(--sombra);
+}
+
+.boton-claro {
+  background-color: var(--blanco);
+  border-color: var(--blanco);
+  color: var(--azul);
+}
+
+.boton-claro:hover {
+  background-color: var(--celeste);
+  border-color: var(--celeste);
+  color: var(--azul);
+}
+
+.boton-peligro,
+.boton-peligro:hover {
+  background-color: var(--rojo);
+  border-color: var(--rojo);
+  color: var(--blanco);
+}
+
+.boton:disabled,
+.boton:disabled:hover {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ===== Títulos de sección ===== */
 .etiqueta {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--dorado);
+  color: var(--turquesa-oscuro);
   margin-bottom: 10px;
+}
+
+.etiqueta::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--turquesa);
 }
 
 .titulo-seccion {
   font-size: clamp(28px, 4vw, 40px);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .subtitulo-seccion {
   color: var(--texto-suave);
-  max-width: 560px;
+  max-width: 620px;
+  font-size: 17px;
+}
+
+/* Cabecera de las páginas internas (tratamientos, reservar, mis reservas, panel) */
+.cabecera {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 280px;
+  padding: 56px 0;
+  background:
+    linear-gradient(90deg, #F4F8FB 0%, rgba(244, 248, 251, 0.95) 42%, rgba(234, 246, 248, 0.35) 80%),
+    url('https://images.pexels.com/photos/6812479/pexels-photo-6812479.jpeg?auto=compress&cs=tinysrgb&w=1920') right center / cover no-repeat,
+    var(--celeste);
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera .volver {
+  display: flex;
+}
+
+/* Variante para las páginas de administración */
+.cabecera-admin {
+  min-height: 240px;
+  background:
+    linear-gradient(90deg, rgba(246, 250, 253, 0.97) 0%, rgba(234, 246, 253, 0.9) 50%, rgba(234, 246, 253, 0.3) 90%),
+    url('https://images.pexels.com/photos/6809634/pexels-photo-6809634.jpeg?auto=compress&cs=tinysrgb&w=1920') center / cover no-repeat,
+    var(--celeste);
+}
+
+/* Tarjeta blanca reutilizable */
+.panel {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  box-shadow: var(--sombra);
+}
+
+/* Lista con marcas de verificación */
+.lista-check {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.lista-check li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--texto);
+  font-size: 15px;
+}
+
+.lista-check li::before {
+  content: '✓';
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--celeste);
+  color: var(--primario);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ===== Formularios ===== */
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--azul);
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  background-color: var(--blanco);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--celeste-medio);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--turquesa);
+  box-shadow: 0 0 0 4px rgba(54, 179, 194, 0.2);
+}
+
+input:disabled,
+select:disabled {
+  background-color: var(--gris-fondo);
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  accent-color: var(--turquesa-oscuro);
+  box-shadow: none;
+}
+
+/* ===== Avisos y mensajes ===== */
+.aviso {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background-color: var(--celeste);
+  color: var(--azul);
+  font-size: 15px;
+}
+
+.aviso-error {
+  background-color: var(--rojo-claro);
+  color: var(--rojo);
+}
+
+.mensaje {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--rojo-claro);
+  color: var(--rojo);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.mensaje-exito,
+.mensaje.exito {
+  background-color: var(--verde-ok-claro);
+  color: var(--verde-ok);
+}
+
+/* ===== Estados de una reserva ===== */
+.estado {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.estado-confirmada {
+  background-color: var(--celeste);
+  color: var(--azul-medio);
+}
+
+.estado-cancelada {
+  background-color: var(--rojo-claro);
+  color: var(--rojo);
+}
+
+.estado-atendida {
+  background-color: var(--verde-ok-claro);
+  color: var(--verde-ok);
+}
+
+/* ===== Enlace "Volver" ===== */
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-bottom: 20px;
+  color: var(--azul-medio);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.volver:hover {
+  color: var(--turquesa-oscuro);
+}
+
+/* ===== Tablas ===== */
+.tabla-caja {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead th {
+  background-color: var(--gris-fondo);
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--borde);
+  white-space: nowrap;
+}
+
+tbody th,
+tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: middle;
+}
+
+tbody th {
+  color: var(--azul);
+  font-weight: 600;
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #FAFCFD;
+}
+
+/* Texto solo para lectores de pantalla */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== Fotografías de tratamientos =====
+   La foto se elige por el nombre del tratamiento (atributo data-tratamiento).
+   Si el nombre no coincide con ninguno, se usa una foto general.
+   Fotos gratuitas de Pexels (pexels.com). */
+.foto-tratamiento {
+  background-color: var(--celeste);
+  background-size: cover;
+  background-position: center;
+  background-image: url('https://images.pexels.com/photos/5355715/pexels-photo-5355715.jpeg?auto=compress&cs=tinysrgb&w=900');
+}
+
+.foto-tratamiento[data-tratamiento*="consulta" i] {
+  background-image: url('https://images.pexels.com/photos/6529219/pexels-photo-6529219.jpeg?auto=compress&cs=tinysrgb&w=900');
+}
+
+.foto-tratamiento[data-tratamiento*="limpieza" i] {
+  background-image: url('https://images.pexels.com/photos/3845735/pexels-photo-3845735.jpeg?auto=compress&cs=tinysrgb&w=900');
+}
+
+.foto-tratamiento[data-tratamiento*="ortodon" i] {
+  background-image: url('https://images.pexels.com/photos/6529110/pexels-photo-6529110.jpeg?auto=compress&cs=tinysrgb&w=900');
+}
+
+.foto-tratamiento[data-tratamiento*="endodon" i] {
+  background-image: url('https://images.pexels.com/photos/3779713/pexels-photo-3779713.jpeg?auto=compress&cs=tinysrgb&w=900');
+}
+
+.foto-tratamiento[data-tratamiento*="restaura" i] {
+  background-image: url('https://images.pexels.com/photos/6529119/pexels-photo-6529119.jpeg?auto=compress&cs=tinysrgb&w=900');
+}
+
+.foto-tratamiento[data-tratamiento*="blanque" i] {
+  background-image: url('https://images.pexels.com/photos/3779706/pexels-photo-3779706.jpeg?auto=compress&cs=tinysrgb&w=900');
+}
+
+.foto-tratamiento[data-tratamiento*="extrac" i] {
+  background-image: url('https://images.pexels.com/photos/16903641/pexels-photo-16903641.jpeg?auto=compress&cs=tinysrgb&w=900');
+}
+
+
+/* =========================================================
+   Tarjetas de los odontólogos (página de inicio)
+   ========================================================= */
+.equipo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.doctor {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.doctor:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.doctor-foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(160deg, var(--celeste) 0%, var(--celeste-medio) 100%);
+}
+
+/* Fotografía de banco de cada odontólogo (se elige por el nombre) */
+.doctor-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 20%;
+}
+
+.doctor-foto[data-odontologo*="Lima" i]::after {
+  background-image: url('https://images.pexels.com/photos/37458046/pexels-photo-37458046/free-photo-of-confident-dentist-in-modern-dental-clinic.jpeg?auto=compress&cs=tinysrgb&w=700');
+}
+
+.doctor-foto[data-odontologo*="Torres" i]::after {
+  background-image: url('https://images.pexels.com/photos/37458147/pexels-photo-37458147/free-photo-of-confident-female-dentist-in-modern-dental-clinic.jpeg?auto=compress&cs=tinysrgb&w=700');
+}
+
+.doctor-foto[data-odontologo*="Fernanda" i]::after {
+  background-image: url('https://images.pexels.com/photos/8460373/pexels-photo-8460373.jpeg?auto=compress&cs=tinysrgb&w=700');
+}
+
+.doctor-iniciales {
+  font-family: var(--fuente-titulos);
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--primario);
+}
+
+.doctor-cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 20px 20px 22px;
+  text-align: center;
+}
+
+.doctor-cuerpo h3 {
+  font-size: 18px;
+}
+
+.doctor-especialidad {
+  margin-bottom: 8px;
+  color: var(--primario);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.doctor-resumen {
+  flex: 1;
+  margin-bottom: 12px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.doctor-dato {
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--celeste);
+  color: var(--azul);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tarjeta-equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 26px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #E3F5F7 0%, #C8EBEF 100%);
+  color: var(--primario);
+  text-align: center;
+}
+
+.tarjeta-equipo p {
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--azul);
+}
+
+.nota-ficticia {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.boton-pequeno {
+  padding: 9px 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .equipo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Barra lateral del administrador (se repite en las 4 páginas)
+   ========================================================= */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: calc(100vh - 72px);
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 72px;
+  align-self: start;
+  height: calc(100vh - 72px);
+  padding: 28px 16px;
+  background: linear-gradient(180deg, var(--marino) 0%, #12385C 100%);
+  color: #C9D8E6;
+}
+
+.admin-sidebar-titulo {
+  display: block;
+  padding: 0 14px 18px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--fuente-titulos);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7FD3DC;
+}
+
+.admin-sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  color: #C9D8E6;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.admin-sidebar a:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--blanco);
+}
+
+.admin-sidebar a.activo {
+  background-color: rgba(54, 179, 194, 0.18);
+  color: var(--blanco);
+}
+
+.admin-sidebar svg {
+  flex-shrink: 0;
+}
+
+.admin-contenido {
+  min-width: 0;
+  background-color: var(--gris-fondo);
+}
+
+.admin-contenido .contenedor {
+  width: 92%;
+}
+
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px;
+  }
+
+  .admin-sidebar-titulo {
+    display: none;
+  }
+
+  .admin-sidebar a {
+    margin: 0;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+}
+
+/* ===== Botones de acción con ícono (tablas del administrador) ===== */
+.icono-accion {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--borde);
+  border-radius: 11px;
+  background-color: var(--blanco);
+  color: var(--primario);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.icono-accion:hover {
+  background-color: var(--celeste);
+  border-color: var(--cielo);
+}
+
+td.acciones,
+td .acciones {
+  white-space: nowrap;
+}
+
+/* Estado (Activo / Inactivo) como etiqueta */
+.estado-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--verde-ok-claro);
+  color: var(--verde-ok);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.estado-chip.inactivo {
+  background-color: #EEF1F4;
+  color: var(--texto-suave);
 }
 
 /* ===== Foco visible para teclado (accesibilidad) ===== */
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--dorado);
-  outline-offset: 3px;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--turquesa);
+  outline-offset: 2px;
+}
+
+/* ===== Movimiento reducido ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

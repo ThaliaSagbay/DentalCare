@@ -2,9 +2,13 @@
   <div class="contenedor barra">
 
     <a class="logo" routerLink="/" (click)="cerrarMenu()">
-      <span class="logo-icono" aria-hidden="true">✦</span>
+      <span class="logo-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+          <path d="M12 5.5c-1.6-1.5-4.4-2-6-.4-1.9 1.9-1.3 5.4-.3 8 .7 1.8 1 3.9 1.3 5.8.3 1.9 1.9 2.2 2.4.5.5-1.6.8-3.8 2.6-3.8s2.1 2.2 2.6 3.8c.5 1.7 2.1 1.4 2.4-.5.3-1.9.6-4 1.3-5.8 1-2.6 1.6-6.1-.3-8-1.6-1.6-4.4-1.1-6 .4z"/>
+        </svg>
+      </span>
       <span>
-        <span class="logo-nombre">DentalCare</span>
+        <span class="logo-nombre">Dental<span class="logo-care">Care</span></span>
         <span class="logo-lema">Clínica odontológica</span>
       </span>
     </a>
@@ -47,7 +51,7 @@
              ariaCurrentWhenActive="page" (click)="cerrarMenu()">Mis reservas</a>
         }
 
-        <button class="boton boton-nav" type="button" (click)="cerrarSesion()">
+        <button class="boton boton-secundario boton-nav" type="button" (click)="cerrarSesion()">
           Cerrar sesión
         </button>
       } @else {
@@ -55,7 +59,7 @@
         <a routerLink="/reservar" routerLinkActive="activo"
            ariaCurrentWhenActive="page" (click)="cerrarMenu()">Disponibilidad</a>
 
-        <a routerLink="/acceso" routerLinkActive="activo"
+        <a class="nav-borde" routerLink="/acceso" routerLinkActive="activo"
            ariaCurrentWhenActive="page" (click)="cerrarMenu()">Iniciar sesión</a>
 
         <a class="boton boton-nav" routerLink="/registro" routerLinkActive="activo"

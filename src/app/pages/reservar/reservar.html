@@ -15,6 +15,9 @@
 
   } @else {
 
+    <div class="reserva-grid">
+    <div class="reserva-principal">
+
     <form (ngSubmit)="confirmar()">
 
       <label for="tratamiento">1. Tratamiento</label>
@@ -77,6 +80,13 @@
           }
         </div>
 
+        @if (horaElegida()) {
+          <p class="horario-elegido">
+            <span>Horario seleccionado</span>
+            <strong>{{ horaElegida()!.texto }} a {{ horaFinElegida() }}</strong>
+          </p>
+        }
+
       } @else {
         <p class="aviso">Elige tratamiento, odontólogo y fecha para ver las horas.</p>
       }
@@ -91,7 +101,10 @@
         </button>
       } @else {
         <p class="aviso">Puedes consultar los horarios libres sin una cuenta. Para confirmar la cita, inicia sesión.</p>
-        <a class="boton" routerLink="/acceso">Inicia sesión para reservar</a>
+        <a class="boton" routerLink="/acceso"
+           [queryParams]="{ volver: urlVolver() }">
+          Inicia sesión para reservar
+        </a>
       }
 
     </form>
@@ -103,6 +116,34 @@
     @if (mensaje()) {
       <p class="mensaje mensaje-exito" role="status">{{ mensaje() }}</p>
     }
+
+    </div>
+
+    <!-- Resumen de lo que el usuario va eligiendo (solo muestra datos) -->
+    <aside class="resumen" aria-label="Resumen de tu cita">
+      <h2>Resumen de tu cita</h2>
+      <dl>
+        <dt>Tratamiento</dt>
+        <dd>{{ tratamiento()?.nombre || 'Sin elegir' }}</dd>
+
+        <dt>Duración</dt>
+        <dd>{{ tratamiento() ? tratamiento()!.duracionMinutos + ' minutos' : '—' }}</dd>
+
+        <dt>Odontólogo</dt>
+        <dd>{{ odontologo()?.nombre || 'Sin elegir' }}</dd>
+
+        <dt>Fecha</dt>
+        <dd>{{ fecha() ? fecha().split('-').reverse().join('/') : 'Sin elegir' }}</dd>
+
+        <dt>Hora</dt>
+        <dd>{{ horaElegida() ? horaElegida()!.texto + ' a ' + horaFinElegida() : 'Sin elegir' }}</dd>
+      </dl>
+      <ul class="lista-check">
+        <li>Solo se muestran horas realmente disponibles.</li>
+        <li>Puedes cancelar tu cita desde «Mis reservas» antes de que empiece.</li>
+      </ul>
+    </aside>
+    </div>
 
   }
 

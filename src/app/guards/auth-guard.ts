@@ -4,7 +4,6 @@ import { map, take } from 'rxjs';
 import { AuthService } from '../services/auth';
 
 // Solo deja entrar a la ruta si hay una sesión iniciada.
-// Si no hay sesión, envía al usuario a la página de acceso.
 export const authGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const router = inject(Router);

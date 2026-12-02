@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -9,6 +9,42 @@ import { HorariosService } from '../../services/horarios';
 import { Odontologo, OdontologosService } from '../../services/odontologos';
 import { ReservasService } from '../../services/reservas';
 import { TratamientosService } from '../../services/tratamientos';
+
+// La elección del visitante se guarda en la memoria de la pestaña (sessionStorage)
+// para recuperarla cuando vuelva después de registrarse o iniciar sesión,
+// aunque llegue por el menú y no por el botón "Inicia sesión para reservar".
+const CLAVE_CITA_PENDIENTE = 'dentalcare-cita-pendiente';
+
+interface CitaPendiente {
+  tratamiento?: string;
+  odontologo?: string;
+  fecha?: string;
+  hora?: string;
+}
+
+function leerCitaPendiente(): CitaPendiente {
+  try {
+    return JSON.parse(sessionStorage.getItem(CLAVE_CITA_PENDIENTE) ?? '{}');
+  } catch {
+    return {};
+  }
+}
+
+function guardarCitaPendiente(cita: CitaPendiente) {
+  try {
+    sessionStorage.setItem(CLAVE_CITA_PENDIENTE, JSON.stringify(cita));
+  } catch {
+    // Si el navegador no permite guardar, simplemente no se recuerda
+  }
+}
+
+function borrarCitaPendiente() {
+  try {
+    sessionStorage.removeItem(CLAVE_CITA_PENDIENTE);
+  } catch {
+    // Nada que hacer
+  }
+}
 
 // Un horario que se puede elegir: la hora de inicio y su texto ('09:30')
 interface HoraDisponible {
@@ -39,10 +75,19 @@ export class Reservar {
 
   // Lo que el usuario va eligiendo.
   // Si se llega desde el detalle (/reservar?tratamiento=ID), el tratamiento ya viene elegido.
-  tratamientoId = signal(this.ruta.snapshot.queryParamMap.get('tratamiento') ?? '');
-  odontologoId = signal('');
-  fecha = signal('');
+  // Lo elegido puede venir en la dirección (/reservar?tratamiento=..&odontologo=..&fecha=..&hora=..)
+  // o, si no, de lo que se guardó en la pestaña antes de registrarse o iniciar sesión.
+  private parametros = this.ruta.snapshot.queryParamMap;
+  private pendiente = leerCitaPendiente();
+
+  tratamientoId = signal(this.parametros.get('tratamiento') ?? this.pendiente.tratamiento ?? '');
+  odontologoId = signal(this.parametros.get('odontologo') ?? this.pendiente.odontologo ?? '');
+  fecha = signal(this.parametros.get('fecha') ?? this.pendiente.fecha ?? '');
   horaElegida = signal<HoraDisponible | null>(null);
+
+  // Hora que venía guardada; se vuelve a marcar cuando se calculan las horas
+  private horaGuardada = this.parametros.get('hora') ?? this.pendiente.hora ?? '';
+  private eleccionRestaurada = false;
 
   // Estados de la pantalla
   cargando = signal(true);          // carga de tratamientos y odontólogos
@@ -96,6 +141,81 @@ export class Reservar {
   odontologo = computed(() =>
     this.odontologos().find(o => o.id === this.odontologoId())
   );
+
+  // Hora en que terminaría la cita elegida (ej.: '11:30'), para mostrar "de 10:30 a 11:30"
+  horaFinElegida = computed(() => {
+    const hora = this.horaElegida();
+    const tratamiento = this.tratamiento();
+    if (!hora || !tratamiento) {
+      return '';
+    }
+    const fin = new Date(hora.inicio.getTime() + tratamiento.duracionMinutos * 60000);
+    return this.formatoHora(fin);
+  });
+
+  // Dirección para volver a esta página con todo lo elegido (se usa en el enlace
+  // "Inicia sesión para reservar")
+  urlVolver = computed(() => {
+    const datos = new URLSearchParams();
+    if (this.tratamientoId()) datos.set('tratamiento', this.tratamientoId());
+    if (this.odontologoId()) datos.set('odontologo', this.odontologoId());
+    if (this.fecha()) datos.set('fecha', this.fecha());
+    const hora = this.horaElegida();
+    if (hora) datos.set('hora', hora.texto);
+
+    const texto = datos.toString();
+    return texto ? '/reservar?' + texto : '/reservar';
+  });
+
+  constructor() {
+    // Cuando ya llegaron los tratamientos y odontólogos desde Firestore,
+    // se recupera (una sola vez) lo que el usuario había elegido.
+    effect(() => {
+      if (this.eleccionRestaurada) return;
+      if (this.tratamientos().length === 0 || this.odontologos().length === 0) return;
+
+      this.eleccionRestaurada = true;
+      untracked(() => this.restaurarEleccion());
+    });
+
+    // Mientras el visitante no tiene sesión, cada cambio de su elección se guarda
+    // en la pestaña para recuperarla después de registrarse o iniciar sesión.
+    effect(() => {
+      const cita: CitaPendiente = {
+        tratamiento: this.tratamientoId(),
+        odontologo: this.odontologoId(),
+        fecha: this.fecha(),
+        hora: this.horaElegida()?.texto ?? ''
+      };
+
+      // No se guarda antes de recuperar lo anterior (para no borrarlo) ni si ya hay sesión
+      if (!this.eleccionRestaurada || this.haySesion()) return;
+
+      if (cita.tratamiento) {
+        guardarCitaPendiente(cita);
+      } else {
+        borrarCitaPendiente();   // si no eligió nada, no hay cita pendiente
+      }
+    });
+  }
+
+  private async restaurarEleccion() {
+    // Se descarta lo que ya no sea válido
+    if (!this.odontologosCompatibles().some(o => o.id === this.odontologoId())) {
+      this.odontologoId.set('');
+    }
+    if (this.fecha() && this.fecha() < this.hoy) {
+      this.fecha.set('');
+    }
+
+    await this.cargarHoras();
+
+    // Si la hora sigue libre, se vuelve a marcar
+    const hora = this.horas().find(h => h.texto === this.horaGuardada);
+    if (hora) {
+      this.horaElegida.set(hora);
+    }
+  }
 
   // ---------- Cambios en el formulario ----------
 
@@ -158,8 +278,27 @@ export class Reservar {
         const inicioFranja = this.aMinutos(franja.horaInicio);
         const finFranja = this.aMinutos(franja.horaFin);
 
-        // Un inicio cada 30 minutos, mientras el tratamiento termine dentro de la franja
+        // Horas de inicio posibles (en minutos desde la medianoche).
+        // Se usa un Set para no repetir la misma hora.
+        const posibles = new Set<number>();
+
+        // 1. Un inicio cada 30 minutos, mientras el tratamiento termine dentro de la franja
         for (let min = inicioFranja; min + tratamiento.duracionMinutos <= finFranja; min += 30) {
+          posibles.add(min);
+        }
+
+        // 2. También justo cuando termina otra cita, para no dejar huecos sin usar
+        //    (ej.: si una cita termina a las 09:40, se ofrece 09:40)
+        for (const ocupacion of ocupaciones) {
+          const finOcupacion = ocupacion.fin.toDate();
+          const min = finOcupacion.getHours() * 60 + finOcupacion.getMinutes();
+
+          if (min >= inicioFranja && min + tratamiento.duracionMinutos <= finFranja) {
+            posibles.add(min);
+          }
+        }
+
+        for (const min of posibles) {
           const inicio = new Date(año, mes - 1, dia, Math.floor(min / 60), min % 60);
           const fin = new Date(año, mes - 1, dia, Math.floor((min + tratamiento.duracionMinutos) / 60), (min + tratamiento.duracionMinutos) % 60);
 
@@ -225,6 +364,7 @@ export class Reservar {
         fin: Timestamp.fromDate(fin)
       });
 
+      borrarCitaPendiente();   // la cita ya se reservó, no hay nada pendiente
       this.mensaje.set('¡Reserva confirmada!');
       await this.router.navigate(['/mis-reservas']);
 

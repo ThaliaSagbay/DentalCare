@@ -1,146 +1,239 @@
 @if (esAdministrador()) {
 
   <!-- ===================== VISTA DEL ADMINISTRADOR ===================== -->
-  <section class="portada portada-cliente">
+  <section class="hero hero-interno">
     <div class="contenedor">
-      <span class="etiqueta">Administración</span>
-      <h1>Hola{{ authService.perfil()?.nombre ? ', ' + authService.perfil()?.nombre : '' }}</h1>
-      <p class="texto-portada">Desde el panel gestionas los tratamientos, los odontólogos con sus horarios y las reservas.</p>
-      <div class="acciones">
-        <a class="boton" routerLink="/admin">Ir al panel</a>
-        <a class="boton boton-secundario" routerLink="/admin/reservas">Ver reservas</a>
-      </div>
-    </div>
-  </section>
-
-} @else if (authService.usuarioActual()) {
-
-  <section class="portada portada-cliente">
-    <div class="contenedor">
-      <span class="etiqueta">Tu espacio en DentalCare</span>
-      <h1>Hola{{ authService.perfil()?.nombre ? ', ' + authService.perfil()?.nombre : '' }}</h1>
-      <p class="texto-portada">Agenda tu próxima cita: elige a tu especialista y reserva en pocos pasos.</p>
-      <a class="boton" routerLink="/reservar">Agendar ahora</a>
-    </div>
-  </section>
-
-  <section class="seccion">
-    <div class="contenedor">
-      <span class="etiqueta">Nuestro equipo</span>
-      <h2 class="titulo-seccion">Elige a tu especialista</h2>
-
-      @if (odontologos().length === 0) {
-        <p class="aviso">Cargando especialistas...</p>
-      } @else {
-        <div class="equipo">
-          @for (odontologo of odontologos(); track odontologo.id) {
-            <article class="persona">
-              <span class="avatar" aria-hidden="true">{{ iniciales(odontologo.nombre) }}</span>
-              <h3>{{ odontologo.nombre }}</h3>
-              <p>{{ odontologo.especialidad }}</p>
-              <a class="boton boton-secundario" routerLink="/reservar">Agendar ahora</a>
-            </article>
-          }
+      <div class="hero-texto">
+        <span class="etiqueta">Administración</span>
+        <h1>Hola{{ authService.perfil()?.nombre ? ', ' + authService.perfil()?.nombre : '' }}</h1>
+        <p class="texto-hero">Desde el panel gestionas los tratamientos, los odontólogos con sus horarios y las reservas.</p>
+        <div class="acciones">
+          <a class="boton" routerLink="/admin">Ir al panel <span aria-hidden="true">→</span></a>
+          <a class="boton boton-secundario" routerLink="/admin/reservas">Ver reservas</a>
         </div>
-      }
+      </div>
     </div>
   </section>
 
 } @else {
 
-  <section class="portada">
-    <div class="contenedor portada-grid">
+  @if (authService.usuarioActual()) {
 
-      <div>
-        <span class="etiqueta">Clínica odontológica</span>
-        <h1>Tu sonrisa, en las <em>mejores manos</em></h1>
-        <p class="texto-portada">
-          Atención profesional, cálida y sin esperas. Reserva tu cita en línea
-          en menos de un minuto y olvídate de las llamadas.
-        </p>
-
-        <div class="acciones">
-          <a class="boton" routerLink="/reservar">Reserva tu cita</a>
-          <a class="boton boton-secundario" routerLink="/tratamientos">Ver tratamientos</a>
+    <!-- ===================== VISTA DEL CLIENTE ===================== -->
+    <section class="hero hero-interno">
+      <div class="contenedor">
+        <div class="hero-texto">
+          <span class="etiqueta">Tu espacio en DentalCare</span>
+          <h1>Hola{{ authService.perfil()?.nombre ? ', ' + authService.perfil()?.nombre : '' }}</h1>
+          <p class="texto-hero">Agenda tu próxima cita: elige a tu especialista y reserva en pocos pasos.</p>
+          <div class="acciones">
+            <a class="boton" routerLink="/reservar">Agendar ahora <span aria-hidden="true">→</span></a>
+            <a class="boton boton-secundario" routerLink="/mis-reservas">Ver mis reservas</a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="portada-imagen" aria-hidden="true">
-        <div class="circulo">
-          <svg viewBox="0 0 120 130" class="diente">
-            <path d="M60 18c-10-9-28-12-38-2-12 12-8 34-2 50 4 11 6 24 8 36 2 12 12 14 15 3 3-10 5-24 17-24s14 14 17 24c3 11 13 9 15-3 2-12 4-25 8-36 6-16 10-38-2-50-10-10-28-7-38 2z"
-                  fill="#FFFFFF" stroke="#263F38" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M38 36c4-6 12-8 18-4" fill="none" stroke="#B69A7C" stroke-width="3" stroke-linecap="round"/>
-          </svg>
+  } @else {
+
+    <!-- ===================== VISTA DEL VISITANTE ===================== -->
+    <section class="hero">
+      <div class="contenedor">
+        <div class="hero-texto">
+          <h1>Tu sonrisa, <span class="resaltado">nuestra prioridad</span></h1>
+          <p class="texto-hero">
+            Agenda tu cita con nuestros especialistas y cuida tu salud bucal
+            en un consultorio limpio, moderno y acogedor.
+          </p>
+          <div class="acciones">
+            <a class="boton" routerLink="/reservar">Reservar cita <span aria-hidden="true">→</span></a>
+            <a class="boton boton-secundario" routerLink="/tratamientos">Ver tratamientos</a>
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section class="beneficios" aria-label="Por qué elegirnos">
+      <div class="contenedor">
+        <div class="beneficios-lista">
+          <div class="beneficio">
+            <span class="beneficio-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 5.5c-1.6-1.5-4.4-2-6-.4-1.9 1.9-1.3 5.4-.3 8 .7 1.8 1 3.9 1.3 5.8.3 1.9 1.9 2.2 2.4.5.5-1.6.8-3.8 2.6-3.8s2.1 2.2 2.6 3.8c.5 1.7 2.1 1.4 2.4-.5.3-1.9.6-4 1.3-5.8 1-2.6 1.6-6.1-.3-8-1.6-1.6-4.4-1.1-6 .4z"/></svg>
+            </span>
+            <span>Atención<br>profesional</span>
+          </div>
+          <div class="beneficio">
+            <span class="beneficio-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span>Higiene y<br>bioseguridad</span>
+          </div>
+          <div class="beneficio">
+            <span class="beneficio-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            </span>
+            <span>Cuidado<br>personalizado</span>
+          </div>
+          <div class="beneficio">
+            <span class="beneficio-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg>
+            </span>
+            <span>Reserva fácil<br>y rápida</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section class="seccion">
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="encabezado-seccion centrado-texto">
+          <h2 class="titulo-seccion">Nuestros tratamientos</h2>
+          <p class="subtitulo-seccion">Soluciones completas para una sonrisa saludable</p>
+        </div>
+
+        <div class="tratamientos-grid">
+          <div class="tarjetas">
+            @for (tratamiento of tratamientos().slice(0, 3); track tratamiento.id) {
+              <a class="tarjeta" [routerLink]="['/tratamientos', tratamiento.id]">
+                <div class="foto-tratamiento tarjeta-foto" [attr.data-tratamiento]="tratamiento.nombre" aria-hidden="true"></div>
+                <div class="tarjeta-cuerpo">
+                  <h3>{{ tratamiento.nombre }}</h3>
+                  <p>{{ tratamiento.descripcion }}</p>
+                  <span class="duracion">{{ tratamiento.duracionMinutos }} min</span>
+                </div>
+              </a>
+            }
+          </div>
+
+          <aside class="tarjeta-cita">
+            <span class="tarjeta-cita-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 5.5c-1.6-1.5-4.4-2-6-.4-1.9 1.9-1.3 5.4-.3 8 .7 1.8 1 3.9 1.3 5.8.3 1.9 1.9 2.2 2.4.5.5-1.6.8-3.8 2.6-3.8s2.1 2.2 2.6 3.8c.5 1.7 2.1 1.4 2.4-.5.3-1.9.6-4 1.3-5.8 1-2.6 1.6-6.1-.3-8-1.6-1.6-4.4-1.1-6 .4z"/></svg>
+            </span>
+            <h3>¿Necesitas una cita?</h3>
+            <p>Agenda tu consulta de forma rápida y segura.</p>
+            <a class="boton" routerLink="/reservar">Reservar ahora <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+
+        <div class="centrado">
+          <a class="boton boton-secundario" routerLink="/tratamientos">Ver todos los tratamientos <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ===================== ODONTÓLOGOS (visitante y cliente) ===================== -->
+  <section class="seccion seccion-equipo">
     <div class="contenedor">
-      <span class="etiqueta">Lo que hacemos</span>
-      <h2 class="titulo-seccion">Nuestros tratamientos</h2>
-
-      <div class="tarjetas">
-        @for (tratamiento of tratamientos(); track tratamiento.id) {
-          <article class="tarjeta">
-            <h3>{{ tratamiento.nombre }}</h3>
-            <p>{{ tratamiento.descripcion }}</p>
-            <span class="duracion">{{ tratamiento.duracionMinutos }} min</span>
-          </article>
-        }
+      <div class="encabezado-seccion centrado-texto">
+        <h2 class="titulo-seccion">Nuestros odontólogos</h2>
+        <p class="subtitulo-seccion">Especialistas comprometidos con tu salud dental</p>
       </div>
 
-      <div class="centrado">
-        <a class="boton boton-secundario" routerLink="/tratamientos">Ver todos los tratamientos</a>
-      </div>
+      @if (odontologos().length === 0) {
+        <p class="aviso">Cargando especialistas...</p>
+      } @else {
+        <div class="equipo-grid">
+          <div class="equipo">
+            @for (odontologo of odontologos(); track odontologo.id) {
+              <article class="doctor">
+                <div class="doctor-foto" [attr.data-odontologo]="odontologo.nombre" aria-hidden="true">
+                  <span class="doctor-iniciales">{{ iniciales(odontologo.nombre) }}</span>
+                </div>
+                <div class="doctor-cuerpo">
+                  <h3>{{ odontologo.nombre }}</h3>
+                  <p class="doctor-especialidad">{{ odontologo.especialidad }}</p>
+
+                  @if (odontologo.nombre.includes('Lima')) {
+                    <p class="doctor-resumen">Ortodoncia para niños, jóvenes y adultos, con controles periódicos.</p>
+                    <span class="doctor-dato">12 años de experiencia</span>
+                  } @else if (odontologo.nombre.includes('Torres')) {
+                    <p class="doctor-resumen">Tratamientos de conducto para conservar tu diente natural.</p>
+                    <span class="doctor-dato">10 años de experiencia</span>
+                  } @else if (odontologo.nombre.includes('Fernanda')) {
+                    <p class="doctor-resumen">Prevención, limpiezas y estética para toda la familia.</p>
+                    <span class="doctor-dato">8 años de experiencia</span>
+                  } @else {
+                    <p class="doctor-resumen">Especialista en {{ odontologo.especialidad }}.</p>
+                  }
+
+                  <a class="boton boton-pequeno" routerLink="/reservar">Agendar cita <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            }
+          </div>
+
+          <aside class="tarjeta-equipo">
+            <span class="tarjeta-cita-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 5.5c-1.6-1.5-4.4-2-6-.4-1.9 1.9-1.3 5.4-.3 8 .7 1.8 1 3.9 1.3 5.8.3 1.9 1.9 2.2 2.4.5.5-1.6.8-3.8 2.6-3.8s2.1 2.2 2.6 3.8c.5 1.7 2.1 1.4 2.4-.5.3-1.9.6-4 1.3-5.8 1-2.6 1.6-6.1-.3-8-1.6-1.6-4.4-1.1-6 .4z"/></svg>
+            </span>
+            <p>Tu salud bucal está en las mejores manos</p>
+          </aside>
+        </div>
+        
+      }
     </div>
   </section>
 
-  <section class="seccion seccion-oscura">
-    <div class="contenedor">
-      <span class="etiqueta">Así de fácil</span>
-      <h2 class="titulo-seccion">Reserva en tres pasos</h2>
+  @if (!authService.usuarioActual()) {
 
-      <ol class="pasos">
-        @for (paso of pasos; track paso.numero) {
-          <li>
-            <span class="paso-numero">{{ paso.numero }}</span>
-            <h3>{{ paso.titulo }}</h3>
-            <p>{{ paso.texto }}</p>
-          </li>
-        }
-      </ol>
-    </div>
-  </section>
+    <section class="seccion seccion-clara">
+      <div class="contenedor">
+        <div class="encabezado-seccion centrado-texto">
+          <h2 class="titulo-seccion">Reserva en tres pasos</h2>
+          <p class="subtitulo-seccion">Sin llamadas ni esperas</p>
+        </div>
 
-  <section class="seccion">
-    <div class="contenedor">
-      <span class="etiqueta">Nuestro equipo</span>
-      <h2 class="titulo-seccion">Especialistas que te escuchan</h2>
-
-      <div class="equipo">
-        @for (odontologo of odontologos(); track odontologo.id) {
-          <article class="persona">
-            <span class="avatar" aria-hidden="true">{{ iniciales(odontologo.nombre) }}</span>
-            <h3>{{ odontologo.nombre }}</h3>
-            <p>{{ odontologo.especialidad }}</p>
-          </article>
-        }
+        <ol class="pasos">
+          @for (paso of pasos; track paso.numero) {
+            <li>
+              <!-- Cada paso lleva a la página donde se hace -->
+              <a class="paso-enlace"
+                 [routerLink]="paso.numero === '01' ? '/registro' : paso.numero === '02' ? '/tratamientos' : '/reservar'">
+                <span class="paso-numero">{{ paso.numero }}</span>
+                <h3>{{ paso.titulo }}</h3>
+                <p>{{ paso.texto }}</p>
+                <span class="paso-flecha" aria-hidden="true">→</span>
+              </a>
+            </li>
+          }
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="seccion">
-    <div class="contenedor llamado">
-      <div>
-        <h2>¿Listo para sonreír con confianza?</h2>
-        <p>Atendemos de lunes a viernes, de 09:00 a 19:00.</p>
+    <section class="seccion">
+      <div class="contenedor clinica">
+        <div class="clinica-foto" role="img" aria-label="Consultorio odontológico limpio y luminoso"></div>
+        <div class="clinica-texto">
+          <span class="etiqueta">Nuestra clínica</span>
+          <h2 class="titulo-seccion">Un espacio pensado para tu tranquilidad</h2>
+          <p class="subtitulo-seccion">
+            Cuidamos cada detalle para que te sientas seguro desde que entras al consultorio.
+          </p>
+          <ul class="lista-check">
+            <li>Instrumental esterilizado y material descartable</li>
+            <li>Consultorios amplios, luminosos y equipados</li>
+            <li>Especialistas para cada tratamiento</li>
+            <li>Reserva en línea con horarios reales</li>
+          </ul>
+        </div>
       </div>
-      <a class="boton boton-claro" routerLink="/reservar">Agenda tu cita</a>
-    </div>
-  </section>
+    </section>
+
+    <section class="seccion seccion-final">
+      <div class="contenedor">
+        <div class="llamado">
+          <div class="llamado-marca">
+            <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5c-1.6-1.5-4.4-2-6-.4-1.9 1.9-1.3 5.4-.3 8 .7 1.8 1 3.9 1.3 5.8.3 1.9 1.9 2.2 2.4.5.5-1.6.8-3.8 2.6-3.8s2.1 2.2 2.6 3.8c.5 1.7 2.1 1.4 2.4-.5.3-1.9.6-4 1.3-5.8 1-2.6 1.6-6.1-.3-8-1.6-1.6-4.4-1.1-6 .4z"/></svg>
+            <div>
+              <h2>¿Listo para sonreír con confianza?</h2>
+              <p>Atendemos de lunes a viernes, de 09:00 a 19:00.</p>
+            </div>
+          </div>
+          <a class="boton boton-claro" routerLink="/reservar">Agenda tu cita <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  }
 
 }

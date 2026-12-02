@@ -1,112 +1,115 @@
 .detalle {
-  padding: 50px 0 70px;
+  padding: 40px 0 96px;
 }
 
-.volver {
-  display: inline-block;
-  margin-bottom: 20px;
-  color: var(--verde);
-  font-weight: 700;
-}
-
-.aviso {
-  color: var(--texto-suave);
-}
-
-.aviso-error,
-.mensaje {
-  padding: 12px;
-  border-radius: 10px;
-  font-weight: 600;
-}
-
-.aviso-error,
-.mensaje-error {
-  background-color: #FBEAEA;
-  color: #8A2C2C;
-}
-
-.mensaje {
-  margin-top: 18px;
-}
-
-.mensaje-exito {
-  background-color: #E6F2EA;
-  color: #1F5A3A;
+.detalle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 32px;
+  align-items: start;
 }
 
 .tarjeta {
-  max-width: 560px;
-  padding: 30px;
-  border-radius: var(--radio);
+  padding: 38px 42px 42px;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
   background-color: var(--blanco);
   box-shadow: var(--sombra);
 }
 
 h1 {
-  font-size: 30px;
-  margin: 10px 0 18px;
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 14px 0 24px;
 }
 
 dl {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 8px 16px;
-  margin-bottom: 22px;
+  grid-template-columns: 150px 1fr;
+  margin-bottom: 28px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+dt,
+dd {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--borde);
 }
 
 dt {
-  font-weight: 700;
+  background-color: var(--gris-fondo);
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 dd {
-  color: var(--texto-suave);
+  color: var(--azul);
+  font-weight: 500;
 }
 
-/* Una clase de color por cada estado */
-.estado {
-  padding: 3px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
+dt:last-of-type,
+dd:last-of-type {
+  border-bottom: none;
 }
-
-.estado-confirmada {
-  background-color: #E6F2EA;
-  color: #1F5A3A;
-}
-
-.estado-cancelada {
-  background-color: #FBEAEA;
-  color: #8A2C2C;
-}
-
-.estado-atendida {
-  background-color: var(--dorado-claro);
-  color: var(--verde);
-}
-
-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 
 .confirmar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background-color: var(--rojo-claro);
 }
 
 .pregunta {
-  width: 100%;
-  font-weight: 700;
+  flex-basis: 100%;
+  color: var(--rojo);
+  font-weight: 600;
 }
 
-.boton-peligro {
-  background-color: #8A2C2C;
-  border-color: #8A2C2C;
-  color: var(--blanco);
+/* ===== Panel de ayuda ===== */
+.ayuda {
+  padding: 30px 28px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(234, 246, 253, 0.95) 100%);
+  border: 1px solid var(--celeste-medio);
+  box-shadow: var(--sombra);
+}
+
+.ayuda h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.ayuda .boton {
+  width: 100%;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .detalle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .tarjeta {
+    padding: 28px 22px 30px;
+  }
+
+  dl {
+    grid-template-columns: 1fr;
+  }
+
+  dt {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+
+  dd {
+    padding-top: 0;
+  }
 }

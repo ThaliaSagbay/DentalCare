@@ -1,43 +1,59 @@
 .pie {
-  background-color: var(--verde);
-  color: var(--dorado-claro);
-  padding-top: 50px;
+  background: linear-gradient(180deg, var(--celeste) 0%, #DDEFFA 100%);
+  color: var(--texto-suave);
+  padding-top: 56px;
+  border-top: 1px solid var(--borde);
 }
 
 .columnas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 30px;
-  padding-bottom: 40px;
+  gap: 32px;
+  padding-bottom: 44px;
 }
 
 .pie-logo {
   font-family: var(--fuente-titulos);
-  font-size: 26px;
-  color: var(--crema);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--azul);
   margin-bottom: 8px;
 }
 
 h2 {
-  font-size: 18px;
-  color: var(--crema);
-  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primario);
+  margin-bottom: 14px;
+}
+
+p {
+  font-size: 15px;
 }
 
 a {
   display: block;
-  color: var(--dorado-claro);
+  width: fit-content;
+  color: var(--texto-suave);
   text-decoration: none;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  transition: color 0.2s;
 }
 
 a:hover {
-  color: var(--crema);
+  color: var(--primario);
 }
 
 .derechos {
   text-align: center;
   font-size: 13px;
   padding: 18px;
-  border-top: 1px solid rgba(233, 221, 207, 0.2);
+  border-top: 1px solid rgba(22, 119, 184, 0.12);
+}
+
+.pie-logo span {
+  color: var(--primario);
 }

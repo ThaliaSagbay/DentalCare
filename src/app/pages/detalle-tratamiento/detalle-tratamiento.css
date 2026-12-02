@@ -1,69 +1,102 @@
 .detalle {
-  padding: 50px 0 70px;
-}
-
-.volver {
-  display: inline-block;
-  margin-bottom: 20px;
-  color: var(--verde);
-  font-weight: 700;
-}
-
-.aviso {
-  color: var(--texto-suave);
-}
-
-.aviso-error {
-  padding: 12px;
-  border-radius: 10px;
-  font-weight: 600;
-  background-color: #FBEAEA;
-  color: #8A2C2C;
+  padding: 40px 0 96px;
 }
 
 .tarjeta {
-  max-width: 640px;
-  padding: 30px;
-  border-radius: var(--radio);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) 1.1fr;
+  border: 1px solid var(--borde);
+  border-radius: 28px;
   background-color: var(--blanco);
-  box-shadow: var(--sombra);
+  box-shadow: var(--sombra-fuerte);
+  overflow: hidden;
+}
+
+.detalle-foto {
+  min-height: 460px;
+}
+
+.detalle-info {
+  padding: 44px 48px 48px;
 }
 
 .tarjeta h1 {
-  margin: 8px 0 12px;
+  font-size: clamp(30px, 4vw, 42px);
+  margin: 4px 0 14px;
 }
 
 .tarjeta h2 {
-  font-size: 20px;
-  margin: 24px 0 12px;
+  font-size: 18px;
+  margin: 32px 0 14px;
 }
 
 .descripcion {
   color: var(--texto-suave);
+  font-size: 17px;
 }
 
 dl {
-  margin-top: 20px;
+  display: inline-flex;
+  flex-direction: column;
+  margin-top: 24px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  background-color: var(--celeste);
+  border: 1px solid var(--celeste-medio);
 }
 
 dt {
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primario);
+}
+
+dd {
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--azul);
 }
 
 .especialistas {
   list-style: none;
-  padding: 0;
-  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
 }
 
 .especialistas li {
   display: flex;
   flex-direction: column;
-  padding: 10px 0;
-  border-bottom: 1px solid #eee;
+  padding: 14px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background-color: var(--gris-fondo);
+}
+
+.especialistas strong {
+  color: var(--azul);
 }
 
 .especialistas span {
-  color: var(--texto-suave);
+  color: var(--primario);
   font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .tarjeta {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-foto {
+    min-height: 240px;
+  }
+
+  .detalle-info {
+    padding: 30px 24px 34px;
+  }
 }

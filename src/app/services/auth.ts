@@ -17,7 +17,7 @@ import {
   serverTimestamp
 } from '@angular/fire/firestore';
 
-// Datos de un usuario guardados en la colección "usuarios"
+
 export interface Usuario {
   nombre: string;
   email: string;
@@ -32,15 +32,13 @@ export class AuthService {
   private auth = inject(Auth);
   private firestore = inject(Firestore);
 
-  // Observable que avisa cada vez que alguien inicia o cierra sesión
+  
   usuario$ = user(this.auth);
 
-  // El mismo dato como signal, para usarlo fácilmente en el HTML
-  // (null = no hay sesión iniciada)
+  
   usuarioActual = toSignal(this.usuario$, { initialValue: null });
 
-  // Datos del usuario en Firestore (nombre y rol).
-  // Si no hay sesión, vale null.
+  
   perfil$: Observable<Usuario | null> = this.usuario$.pipe(
     switchMap(usuario =>
       usuario

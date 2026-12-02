@@ -13,7 +13,7 @@ export class Menu {
   private router = inject(Router);
   authService = inject(AuthService);
 
-  // Indica si el menú del celular está abierto o cerrado
+  
   menuAbierto = false;
 
   alternarMenu() {

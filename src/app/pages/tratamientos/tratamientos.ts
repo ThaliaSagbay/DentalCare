@@ -1,8 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, of, tap } from 'rxjs';
 import { TratamientosService } from '../../services/tratamientos';
+import { AuthService } from '../../services/auth';
 
 @Component({
   imports: [RouterLink],
@@ -13,6 +14,10 @@ import { TratamientosService } from '../../services/tratamientos';
 export class Tratamientos {
 
   private tratamientosService = inject(TratamientosService);
+  private authService = inject(AuthService);
+
+  // El administrador no reserva citas: ve un acceso a la gestión del catálogo
+  esAdministrador = computed(() => this.authService.perfil()?.rol === 'administrador');
 
   cargando = signal(true);
   error = signal('');

@@ -13,6 +13,7 @@
   } @else {
   @let r = reserva()!;
 
+  <div class="detalle-grid">
   <article class="tarjeta">
     <span [class]="'estado estado-' + r.estado.toLowerCase()">{{ r.estado }}</span>
     <h1>{{ r.tratamientoNombre }}</h1>
@@ -61,6 +62,17 @@
     <p class="mensaje mensaje-error" role="alert">{{ error() }}</p>
     }
   </article>
+
+  <aside class="ayuda">
+    <h2>Antes de tu cita</h2>
+    <ul class="lista-check">
+      <li>Llega unos minutos antes de tu hora.</li>
+      <li>Si no puedes asistir, cancela la cita antes de que empiece para liberar el horario.</li>
+      <li>Puedes revisar todas tus citas en «Mis reservas».</li>
+    </ul>
+    <a class="boton boton-secundario" routerLink="/reservar">Reservar otra cita</a>
+  </aside>
+  </div>
   }
 
 </section>

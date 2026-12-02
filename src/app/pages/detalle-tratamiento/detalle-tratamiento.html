@@ -14,6 +14,8 @@
   @let t = tratamiento()!;
 
   <article class="tarjeta">
+    <div class="foto-tratamiento detalle-foto" [attr.data-tratamiento]="t.nombre" aria-hidden="true"></div>
+    <div class="detalle-info">
     <span class="etiqueta">Tratamiento</span>
     <h1>{{ t.nombre }}</h1>
     <p class="descripcion">{{ t.descripcion }}</p>
@@ -43,6 +45,7 @@
     } @else {
     <a class="boton" routerLink="/reservar" [queryParams]="{ tratamiento: t.id }">Reservar una cita</a>
     }
+    </div>
   </article>
   }
 
