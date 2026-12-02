@@ -20,13 +20,11 @@ export class MisReservas {
   cargando = signal(true);
   error = signal('');
 
-  // Reservas del usuario que tiene la sesión iniciada
   reservas = toSignal(
     this.authService.usuario$.pipe(
       switchMap(usuario =>
         usuario
           ? this.reservasService.obtenerMisReservas(usuario.uid).pipe(
-              // Ordenamos en el cliente: las más recientes/próximas primero
               map(lista => [...lista].sort(
                 (a, b) => b.inicio.toMillis() - a.inicio.toMillis()
               )),

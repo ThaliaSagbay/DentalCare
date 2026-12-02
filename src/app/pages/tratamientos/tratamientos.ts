@@ -16,18 +16,15 @@ export class Tratamientos {
   private tratamientosService = inject(TratamientosService);
   private authService = inject(AuthService);
 
-  // El administrador no reserva citas: ve un acceso a la gestión del catálogo
   esAdministrador = computed(() => this.authService.perfil()?.rol === 'administrador');
 
   cargando = signal(true);
   error = signal('');
 
-  // Lista de tratamientos que llega desde Firestore
   tratamientos = toSignal(
     this.tratamientosService.obtenerTratamientosActivos().pipe(
       // Cuando llegan los datos, dejamos de mostrar "Cargando..."
       tap(() => this.cargando.set(false)),
-      // Si algo falla, mostramos un mensaje en lugar de romper la página
       catchError((err) => {
         console.error(err);
         this.error.set('No se pudieron cargar los tratamientos. Intenta más tarde.');

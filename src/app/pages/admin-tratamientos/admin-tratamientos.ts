@@ -20,10 +20,8 @@ export class AdminTratamientos {
   exito = signal('');
   error = signal('');
 
-  // Id del tratamiento que se edita ('' = estamos creando uno nuevo)
   idEditando = '';
 
-  // Datos del formulario
   nombre = '';
   descripcion = '';
   duracion: number | null = null;
@@ -44,7 +42,6 @@ export class AdminTratamientos {
     }
   }
 
-  // Pasa los datos de un tratamiento al formulario
   editar(tratamiento: Tratamiento) {
     this.idEditando = tratamiento.id;
     this.nombre = tratamiento.nombre;
@@ -55,7 +52,6 @@ export class AdminTratamientos {
     this.error.set('');
   }
 
-  // Deja el formulario vacío para crear uno nuevo
   limpiar() {
     this.idEditando = '';
     this.nombre = '';
@@ -100,7 +96,6 @@ export class AdminTratamientos {
     }
   }
 
-  // Activa o desactiva (nunca se borra)
   async cambiarEstado(tratamiento: Tratamiento) {
     this.exito.set('');
     this.error.set('');

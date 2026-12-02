@@ -11,7 +11,6 @@
   box-shadow: var(--sombra-fuerte);
 }
 
-/* Fotografía decorativa al lado del formulario (solo en pantallas grandes) */
 .acceso-tarjeta {
   display: flex;
   flex-direction: column;
@@ -83,7 +82,6 @@ input {
   }
 }
 
-/* ===== Panel decorativo con la marca ===== */
 .lado-marca {
   display: flex;
   align-items: center;
@@ -126,7 +124,6 @@ input {
   font-size: 16px;
 }
 
-/* Íconos dentro de los campos */
 input {
   padding-left: 46px;
   background-repeat: no-repeat;

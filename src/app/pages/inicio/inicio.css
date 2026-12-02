@@ -52,7 +52,6 @@ h1 {
   padding: 14px 28px;
 }
 
-/* ===== Beneficios ===== */
 .beneficios {
   position: relative;
   z-index: 1;
@@ -95,7 +94,6 @@ h1 {
   color: var(--primario);
 }
 
-/* ===== Secciones ===== */
 .seccion {
   padding: 88px 0;
 }
@@ -121,7 +119,6 @@ h1 {
   margin-top: 40px;
 }
 
-/* ===== Tratamientos con tarjeta de cita ===== */
 .tratamientos-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
@@ -301,7 +298,6 @@ h1 {
   font-weight: 500;
 }
 
-/* ===== Llamado final ===== */
 .seccion-final {
   padding-top: 0;
 }
@@ -333,7 +329,6 @@ h1 {
   color: #E2F6F8;
 }
 
-/* ===== Tablet y celular ===== */
 @media (max-width: 960px) {
   .beneficios-lista {
     grid-template-columns: repeat(2, 1fr);

@@ -33,9 +33,8 @@ export class Acceso {
       const perfil = await firstValueFrom(this.authService.perfil$).catch(() => null);
 
       if (perfil?.rol === 'administrador') {
-        await this.router.navigate(['/admin']);   // el administrador va a su panel
+        await this.router.navigate(['/admin']);   
       } else {
-        // el cliente vuelve a donde estaba (por ejemplo, reservar) o al inicio
         await this.router.navigateByUrl(this.destino());
       }
 
@@ -61,28 +60,22 @@ export class Acceso {
     }
   }
 
-  // Página a la que hay que volver después de entrar (por ejemplo, /reservar).
-  // Solo se aceptan rutas internas que empiezan con "/".
+
   private volver(): string {
     const destino = this.ruta.snapshot.queryParamMap.get('volver') ?? '';
     return destino.startsWith('/') && !destino.startsWith('//') ? destino : '';
   }
 
-  // A dónde ir después de entrar:
-  // 1. a la página indicada en la dirección (?volver=...), o
-  // 2. a Reservar, si el visitante dejó una cita a medio elegir, o
-  // 3. al inicio.
+
   private destino(): string {
     if (this.volver()) {
       return this.volver();
     }
     try {
-      // La página Reservar guarda aquí lo que el visitante eligió (ver reservar.ts)
       if (sessionStorage.getItem('dentalcare-cita-pendiente')) {
         return '/reservar';
       }
     } catch {
-      // Si el navegador no permite leer, se va al inicio
     }
     return '/';
   }

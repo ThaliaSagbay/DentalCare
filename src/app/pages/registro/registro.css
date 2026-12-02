@@ -11,7 +11,6 @@
   box-shadow: var(--sombra-fuerte);
 }
 
-/* Fotografía decorativa al lado del formulario (solo en pantallas grandes) */
 .registro-card {
   display: flex;
   flex-direction: column;
@@ -100,7 +99,6 @@ a:hover {
   }
 }
 
-/* ===== Panel decorativo con la marca ===== */
 .lado-marca {
   display: flex;
   align-items: center;
@@ -143,7 +141,6 @@ a:hover {
   font-size: 16px;
 }
 
-/* Íconos dentro de los campos */
 input {
   padding-left: 46px;
   background-repeat: no-repeat;

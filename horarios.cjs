@@ -41,7 +41,6 @@ const dias = [
 
 async function cargarHorarios() {
   try {
-    // Comprobar que los odontólogos existan
     for (const odontologo of odontologos) {
       const documento = await db
         .collection('odontologos')
@@ -55,7 +54,6 @@ async function cargarHorarios() {
       }
     }
 
-    // Comprobar que horarios esté vacía
     const existentes = await db.collection('horarios').get();
 
     if (!existentes.empty) {

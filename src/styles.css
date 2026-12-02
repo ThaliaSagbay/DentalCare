@@ -1,15 +1,10 @@
-/* =========================================================
-   DentalCare · Estilos globales
-   Paleta clínica: blanco, celeste y turquesa.
-   Este archivo solo cambia la apariencia; no afecta la lógica.
-   ========================================================= */
+
 :root {
-  /* Paleta: blanco, celeste y turquesa clínico */
-  --azul: #0B2E4F;            /* títulos (azul marino) */
+  --azul: #0B2E4F;            
   --azul-medio: #1D4A70;
-  --primario: #0F7C88;        /* turquesa de botones y acentos */
+  --primario: #0F7C88;        
   --primario-oscuro: #0B6570;
-  --cielo: #36B3C2;           /* turquesa claro */
+  --cielo: #36B3C2;        
   --turquesa: #36B3C2;
   --turquesa-oscuro: #0F7C88;
   --celeste: #EAF6F8;
@@ -23,9 +18,8 @@
   --rojo-claro: #FDECEA;
   --verde-ok: #1E7A4C;
   --verde-ok-claro: #E7F6EE;
-  --marino: #0E2A47;          /* barra lateral del administrador */
+  --marino: #0E2A47;          
 
-  /* Efecto vidrio */
   --vidrio: rgba(255, 255, 255, 0.78);
   --vidrio-borde: rgba(255, 255, 255, 0.8);
 
@@ -35,7 +29,6 @@
   --fuente-titulos: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
   --fuente-texto: 'Inter', 'Segoe UI', Arial, sans-serif;
 
-  /* Nombres anteriores, apuntando a la nueva paleta (por compatibilidad) */
   --crema: var(--gris-fondo);
   --crema-oscuro: var(--celeste);
   --verde: var(--azul);
@@ -44,7 +37,6 @@
   --dorado-claro: var(--borde);
 }
 
-/* ===== Reinicio básico ===== */
 *,
 *::before,
 *::after {
@@ -77,14 +69,12 @@ img {
   display: block;
 }
 
-/* ===== Contenedor centrado ===== */
 .contenedor {
   width: 90%;
   max-width: 1180px;
   margin: 0 auto;
 }
 
-/* ===== Botones ===== */
 .boton {
   display: inline-flex;
   align-items: center;
@@ -124,7 +114,6 @@ img {
   box-shadow: none;
 }
 
-/* ===== Efecto vidrio (transparente con desenfoque) ===== */
 .vidrio {
   background-color: var(--vidrio);
   border: 1px solid var(--vidrio-borde);
@@ -160,7 +149,6 @@ img {
   box-shadow: none;
 }
 
-/* ===== Títulos de sección ===== */
 .etiqueta {
   display: inline-flex;
   align-items: center;
@@ -192,7 +180,6 @@ img {
   font-size: 17px;
 }
 
-/* Cabecera de las páginas internas (tratamientos, reservar, mis reservas, panel) */
 .cabecera {
   position: relative;
   display: flex;
@@ -210,7 +197,6 @@ img {
   display: flex;
 }
 
-/* Variante para las páginas de administración */
 .cabecera-admin {
   min-height: 240px;
   background:
@@ -219,7 +205,6 @@ img {
     var(--celeste);
 }
 
-/* Tarjeta blanca reutilizable */
 .panel {
   background-color: var(--blanco);
   border: 1px solid var(--borde);
@@ -227,7 +212,6 @@ img {
   box-shadow: var(--sombra);
 }
 
-/* Lista con marcas de verificación */
 .lista-check {
   list-style: none;
   display: grid;
@@ -256,7 +240,6 @@ img {
   font-weight: 800;
 }
 
-/* ===== Formularios ===== */
 label {
   display: block;
   font-size: 14px;
@@ -308,7 +291,6 @@ input[type="checkbox"] {
   box-shadow: none;
 }
 
-/* ===== Avisos y mensajes ===== */
 .aviso {
   padding: 14px 18px;
   border-radius: 12px;
@@ -338,7 +320,6 @@ input[type="checkbox"] {
   color: var(--verde-ok);
 }
 
-/* ===== Estados de una reserva ===== */
 .estado {
   display: inline-block;
   padding: 5px 12px;
@@ -363,7 +344,6 @@ input[type="checkbox"] {
   color: var(--verde-ok);
 }
 
-/* ===== Enlace "Volver" ===== */
 .volver {
   display: inline-flex;
   align-items: center;
@@ -380,7 +360,6 @@ input[type="checkbox"] {
   color: var(--turquesa-oscuro);
 }
 
-/* ===== Tablas ===== */
 .tabla-caja {
   width: 100%;
   overflow-x: auto;
@@ -431,7 +410,6 @@ tbody tr:hover {
   background-color: #FAFCFD;
 }
 
-/* Texto solo para lectores de pantalla */
 .oculto {
   position: absolute;
   width: 1px;
@@ -444,10 +422,7 @@ tbody tr:hover {
   border: 0;
 }
 
-/* ===== Fotografías de tratamientos =====
-   La foto se elige por el nombre del tratamiento (atributo data-tratamiento).
-   Si el nombre no coincide con ninguno, se usa una foto general.
-   Fotos gratuitas de Pexels (pexels.com). */
+
 .foto-tratamiento {
   background-color: var(--celeste);
   background-size: cover;
@@ -484,9 +459,6 @@ tbody tr:hover {
 }
 
 
-/* =========================================================
-   Tarjetas de los odontólogos (página de inicio)
-   ========================================================= */
 .equipo-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
@@ -524,7 +496,6 @@ tbody tr:hover {
   background: linear-gradient(160deg, var(--celeste) 0%, var(--celeste-medio) 100%);
 }
 
-/* Fotografía de banco de cada odontólogo (se elige por el nombre) */
 .doctor-foto::after {
   content: '';
   position: absolute;
@@ -629,9 +600,7 @@ tbody tr:hover {
   }
 }
 
-/* =========================================================
-   Barra lateral del administrador (se repite en las 4 páginas)
-   ========================================================= */
+
 .admin-layout {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
@@ -723,7 +692,6 @@ tbody tr:hover {
   }
 }
 
-/* ===== Botones de acción con ícono (tablas del administrador) ===== */
 .icono-accion {
   display: inline-grid;
   place-items: center;
@@ -747,7 +715,6 @@ td .acciones {
   white-space: nowrap;
 }
 
-/* Estado (Activo / Inactivo) como etiqueta */
 .estado-chip {
   display: inline-block;
   padding: 4px 12px;
@@ -763,7 +730,6 @@ td .acciones {
   color: var(--texto-suave);
 }
 
-/* ===== Foco visible para teclado (accesibilidad) ===== */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -773,7 +739,6 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* ===== Movimiento reducido ===== */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

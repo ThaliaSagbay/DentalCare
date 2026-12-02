@@ -93,7 +93,6 @@ nav a:not(.boton):not(.nav-borde):hover::after {
   transform: scaleX(1);
 }
 
-/* "Iniciar sesión" con borde */
 nav a.nav-borde {
   margin-left: 12px;
   padding: 9px 20px;
